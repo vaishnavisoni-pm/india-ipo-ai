@@ -9,7 +9,7 @@ PAID_KEY = os.environ["GEMINI_PAID_KEY"]
 FREE_KEY = os.environ["GEMINI_FREE_KEY"]
 
 STAGE1_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
-STAGE2_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+STAGE2_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
 DECISION2_SCHEMA = {
     "type": "OBJECT",
@@ -62,25 +62,30 @@ DECISION2_SCHEMA = {
     ],
 }
 
-def post_with_retry(models: list[str], api_key: str, payload: dict, timeout: int = 90) -> dict:
-    """Tries each model with automatic retries on 503/429 server busy errors."""
+def log(msg: str):
+    print(msg, flush=True)
+
+def post_with_retry(models: list[str], api_key: str, payload: dict, timeout: int = 35) -> dict:
     last_error = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         for attempt in range(2):
-            res = requests.post(url, json=payload, timeout=timeout)
-            if res.status_code == 200:
-                return res.json()
-            last_error = f"{model} -> HTTP {res.status_code}: {res.text[:300]}"
-            print("Retry notice:", last_error)
-            if res.status_code in (429, 500, 502, 503, 504):
-                time.sleep(8 * (attempt + 1))
-            else:
-                break
+            try:
+                res = requests.post(url, json=payload, timeout=timeout)
+                if res.status_code == 200:
+                    return res.json()
+                last_error = f"{model} -> HTTP {res.status_code}: {res.text[:250]}"
+                log(f"Retry notice: {last_error}")
+                if res.status_code in (429, 500, 502, 503, 504):
+                    time.sleep(5 * (attempt + 1))
+                else:
+                    break
+            except requests.exceptions.Timeout:
+                last_error = f"{model} -> timed out after {timeout}s"
+                log(f"Retry notice: {last_error}")
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
 
 def call_stage1_search(prompt: str) -> str:
-    """Paid Project: Live Google Search with MINIMAL thinking."""
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
@@ -89,11 +94,10 @@ def call_stage1_search(prompt: str) -> str:
             "maxOutputTokens": 1200,
         },
     }
-    data = post_with_retry(STAGE1_MODELS, PAID_KEY, payload, timeout=90)
+    data = post_with_retry(STAGE1_MODELS, PAID_KEY, payload, timeout=35)
     return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
 
 def call_stage2_free_json(prompt: str, schema: dict) -> dict | list:
-    """Free Project: Structured JSON scoring at $0 (with fallback if 3.8-flash is busy)."""
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -101,12 +105,13 @@ def call_stage2_free_json(prompt: str, schema: dict) -> dict | list:
             "responseSchema": schema,
         },
     }
-    data = post_with_retry(STAGE2_MODELS, FREE_KEY, payload, timeout=120)
+    data = post_with_retry(STAGE2_MODELS, FREE_KEY, payload, timeout=35)
     raw = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
     return json.loads(raw)
 
 def discover_upcoming_ipos() -> list[str]:
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    log("Searching for current OPEN & UPCOMING Indian Mainboard IPOs...")
     raw_list = call_stage1_search(
         f"As of {today}, list up to 6 currently OPEN or UPCOMING Indian Mainboard IPOs "
         "on NSE/BSE (not SME IPOs) that have announced dates or price bands. "
@@ -117,7 +122,7 @@ def discover_upcoming_ipos() -> list[str]:
         f"Extract the clean company names from this list into a JSON array (max 6 items):\n\n{raw_list}",
         {"type": "ARRAY", "items": {"type": "STRING"}},
     )
-    time.sleep(13)
+    time.sleep(6)
     return names[:6]
 
 def process_ipo(company: str) -> dict:
@@ -199,15 +204,16 @@ def process_ipo(company: str) -> dict:
 
 def main():
     companies = discover_upcoming_ipos()
-    print("Discovered IPOs:", companies)
+    log(f"Discovered IPOs: {companies}")
     results = []
     for name in companies:
         try:
-            print(f"Processing {name}...")
+            log(f"Processing {name}...")
             results.append(process_ipo(name))
-            time.sleep(13)
+            log(f"Done: {name}")
+            time.sleep(6)
         except Exception as e:
-            print(f"Error on {name}: {e}")
+            log(f"Error on {name}: {e}")
 
     if not results:
         raise RuntimeError("No IPOs processed; keeping existing data/ipos.json untouched.")
@@ -220,7 +226,7 @@ def main():
             indent=2,
             ensure_ascii=False,
         )
-    print(f"Successfully updated {len(results)} IPOs.")
+    log(f"Successfully updated {len(results)} IPOs!")
 
 if __name__ == "__main__":
     main()
