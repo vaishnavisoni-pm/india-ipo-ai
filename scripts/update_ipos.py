@@ -1,0 +1,217 @@
+import os
+import re
+import json
+import time
+import requests
+from datetime import datetime, timezone
+
+PAID_KEY = os.environ["GEMINI_PAID_KEY"]
+FREE_KEY = os.environ["GEMINI_FREE_KEY"]
+
+STAGE1_ENDPOINT = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
+    f"gemini-3.5-flash-lite:generateContent?key={PAID_KEY}"
+)
+STAGE2_ENDPOINT = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
+    f"gemini-3.8-flash:generateContent?key={FREE_KEY}"
+)
+
+DECISION2_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "name": {"type": "STRING"},
+        "status": {"type": "STRING", "enum": ["OPEN", "UPCOMING"]},
+        "dates": {"type": "STRING"},
+        "sector": {"type": "STRING"},
+        "priceBand": {"type": "STRING"},
+        "upperPrice": {"type": "NUMBER"},
+        "lotSize": {"type": "NUMBER"},
+        "issueSizeCr": {"type": "NUMBER"},
+        "freshCr": {"type": "NUMBER"},
+        "ofsCr": {"type": "NUMBER"},
+        "gmpRs": {"type": "NUMBER"},
+        "peRatio": {"type": "NUMBER"},
+        "peerPe": {"type": "NUMBER"},
+        "revFY24": {"type": "NUMBER"},
+        "revFY25": {"type": "NUMBER"},
+        "revFY26": {"type": "NUMBER"},
+        "patFY24": {"type": "NUMBER"},
+        "patFY25": {"type": "NUMBER"},
+        "patFY26": {"type": "NUMBER"},
+        "briefBusiness": {"type": "STRING"},
+        "briefGovernance": {"type": "STRING"},
+        "briefSentiment": {"type": "STRING"},
+        "revQualityLabel": {"type": "STRING", "enum": ["Strong", "Moderate", "Weak"]},
+        "revProbStrong": {"type": "NUMBER"},
+        "revProbModerate": {"type": "NUMBER"},
+        "revProbWeak": {"type": "NUMBER"},
+        "revNote": {"type": "STRING"},
+        "govScore1to5": {"type": "NUMBER"},
+        "govConfidencePct": {"type": "NUMBER"},
+        "govNote": {"type": "STRING"},
+        "litLabel": {"type": "STRING"},
+        "litYesProb": {"type": "NUMBER"},
+        "litNoProb": {"type": "NUMBER"},
+        "litNote": {"type": "STRING"},
+        "listTopBand": {"type": "STRING", "enum": ["Negative", "Flat 0-10%", "Moderate 10-25%", "Strong 25%+"]},
+        "listProbNeg": {"type": "NUMBER"},
+        "listProbFlat": {"type": "NUMBER"},
+        "listProbMod": {"type": "NUMBER"},
+        "listProbStrong": {"type": "NUMBER"},
+    },
+    "required": [
+        "name", "status", "priceBand", "upperPrice", "lotSize",
+        "issueSizeCr", "freshCr", "ofsCr", "gmpRs", "revFY24", "revFY25", "revFY26",
+        "patFY24", "patFY25", "patFY26", "revQualityLabel", "govScore1to5",
+        "litYesProb", "listTopBand"
+    ],
+}
+
+def call_stage1_search(prompt: str) -> str:
+    """Paid Project: Live Google Search with MINIMAL thinking to keep cost near zero."""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {
+            "thinkingConfig": {"thinkingLevel": "MINIMAL"},
+            "maxOutputTokens": 1200,
+        },
+    }
+    res = requests.post(STAGE1_ENDPOINT, json=payload, timeout=90)
+    res.raise_for_status()
+    return "".join(p.get("text", "") for p in res.json()["candidates"][0]["content"]["parts"])
+
+def call_stage2_free_json(prompt: str, schema: dict) -> dict | list:
+    """Free Project: Full reasoning + structured JSON at $0."""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": schema,
+        },
+    }
+    res = requests.post(STAGE2_ENDPOINT, json=payload, timeout=120)
+    res.raise_for_status()
+    raw = "".join(p.get("text", "") for p in res.json()["candidates"][0]["content"]["parts"])
+    return json.loads(raw)
+
+def discover_upcoming_ipos() -> list[str]:
+    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    raw_list = call_stage1_search(
+        f"As of {today}, list up to 6 currently OPEN or UPCOMING Indian Mainboard IPOs "
+        "on NSE/BSE (not SME IPOs) that have announced dates or price bands. "
+        "Give only the company names as a plain bulleted list."
+    )
+    time.sleep(2)
+    names = call_stage2_free_json(
+        f"Extract the clean company names from this list into a JSON array (max 6 items):\n\n{raw_list}",
+        {"type": "ARRAY", "items": {"type": "STRING"}},
+    )
+    time.sleep(13)  # Stay safely within Free Tier 5 RPM limit
+    return names[:6]
+
+def process_ipo(company: str) -> dict:
+    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    brief = call_stage1_search(
+        f"As of {today}, research the Indian Mainboard IPO '{company}'. Provide exact numbers:\n"
+        "1. Status (OPEN or UPCOMING), bidding dates, expected listing date, sector.\n"
+        "2. Price band (Rs), upper price, lot size, total issue size (Rs Cr), Fresh Issue (Rs Cr), OFS (Rs Cr).\n"
+        "3. Latest indicative GMP (Rs), P/E ratio and industry peer P/E.\n"
+        "4. Last 3 fiscal years (FY24, FY25, FY26) Revenue (Rs Cr) and PAT / Net Profit (Rs Cr).\n"
+        "5. Objects of the issue, promoter/leadership updates, pending litigation/tax notices, and market subscription sentiment."
+    )
+
+    d = call_stage2_free_json(
+        "You are Gemini Decision 2. Based ONLY on this research brief, populate the JSON scorecard. "
+        "Ensure probability groups sum to 100. Use 0 if a figure is unavailable.\n\n"
+        f"BRIEF:\n{brief}",
+        DECISION2_SCHEMA,
+    )
+
+    slug = re.sub(r"[^a-z0-9]+", "-", d["name"].lower()).strip("-")
+    return {
+        "id": slug,
+        "name": d["name"],
+        "status": d["status"],
+        "dates": d.get("dates", "Dates TBA"),
+        "sector": d.get("sector", "Mainboard IPO"),
+        "priceBand": d["priceBand"],
+        "upperPrice": d["upperPrice"],
+        "lotSize": d["lotSize"],
+        "issueSizeCr": d["issueSizeCr"],
+        "freshCr": d["freshCr"],
+        "ofsCr": d["ofsCr"],
+        "gmpRs": d["gmpRs"],
+        "peRatio": d.get("peRatio") or 35,
+        "peerPe": d.get("peerPe") or 30,
+        "financials": {
+            "years": ["FY24", "FY25", "FY26"],
+            "revenue": [d["revFY24"], d["revFY25"], d["revFY26"]],
+            "pat": [d["patFY24"], d["patFY25"], d["patFY26"]],
+        },
+        "brief": {
+            "business": d.get("briefBusiness", ""),
+            "governance": d.get("briefGovernance", ""),
+            "sentiment": d.get("briefSentiment", ""),
+        },
+        "decision2": {
+            "revenueQuality": {
+                "label": d["revQualityLabel"],
+                "probs": {
+                    "Strong": d.get("revProbStrong", 34),
+                    "Moderate": d.get("revProbModerate", 33),
+                    "Weak": d.get("revProbWeak", 33),
+                },
+                "note": d.get("revNote", ""),
+            },
+            "governance": {
+                "score": d["govScore1to5"],
+                "confidence": d.get("govConfidencePct", 75),
+                "note": d.get("govNote", ""),
+            },
+            "litigationRisk": {
+                "label": d.get("litLabel", "Check RHP"),
+                "yesProb": d["litYesProb"],
+                "noProb": d.get("litNoProb", max(0, 100 - d["litYesProb"])),
+                "note": d.get("litNote", ""),
+            },
+            "listingBand": {
+                "topBand": d["listTopBand"],
+                "probs": {
+                    "Negative": d.get("listProbNeg", 10),
+                    "Flat 0-10%": d.get("listProbFlat", 30),
+                    "Moderate 10-25%": d.get("listProbMod", 30),
+                    "Strong 25%+": d.get("listProbStrong", 30),
+                },
+            },
+        },
+    }
+
+def main():
+    companies = discover_upcoming_ipos()
+    print("Discovered IPOs:", companies)
+    results = []
+    for name in companies:
+        try:
+            print(f"Processing {name}...")
+            results.append(process_ipo(name))
+            time.sleep(13)  # Respect Free Tier 5 RPM limit
+        except Exception as e:
+            print(f"Error on {name}: {e}")
+
+    if not results:
+        raise RuntimeError("No IPOs processed; keeping existing data/ipos.json untouched.")
+
+    os.makedirs("data", exist_ok=True)
+    with open("data/ipos.json", "w", encoding="utf-8") as f:
+        json.dump(
+            {"lastUpdatedUtc": datetime.now(timezone.utc).isoformat(), "ipos": results},
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+    print(f"Successfully updated {len(results)} IPOs.")
+
+if __name__ == "__main__":
+    main()
