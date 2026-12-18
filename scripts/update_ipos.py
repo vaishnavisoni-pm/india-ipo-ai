@@ -8,14 +8,8 @@ from datetime import datetime, timezone
 PAID_KEY = os.environ["GEMINI_PAID_KEY"]
 FREE_KEY = os.environ["GEMINI_FREE_KEY"]
 
-STAGE1_ENDPOINT = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    f"gemini-3.5-flash-lite:generateContent?key={PAID_KEY}"
-)
-STAGE2_ENDPOINT = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    f"gemini-3.8-flash:generateContent?key={FREE_KEY}"
-)
+STAGE1_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+STAGE2_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
 DECISION2_SCHEMA = {
     "type": "OBJECT",
@@ -68,8 +62,25 @@ DECISION2_SCHEMA = {
     ],
 }
 
+def post_with_retry(models: list[str], api_key: str, payload: dict, timeout: int = 90) -> dict:
+    """Tries each model with automatic retries on 503/429 server busy errors."""
+    last_error = None
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        for attempt in range(2):
+            res = requests.post(url, json=payload, timeout=timeout)
+            if res.status_code == 200:
+                return res.json()
+            last_error = f"{model} -> HTTP {res.status_code}: {res.text[:300]}"
+            print("Retry notice:", last_error)
+            if res.status_code in (429, 500, 502, 503, 504):
+                time.sleep(8 * (attempt + 1))
+            else:
+                break
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
+
 def call_stage1_search(prompt: str) -> str:
-    """Paid Project: Live Google Search with MINIMAL thinking to keep cost near zero."""
+    """Paid Project: Live Google Search with MINIMAL thinking."""
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
@@ -78,12 +89,11 @@ def call_stage1_search(prompt: str) -> str:
             "maxOutputTokens": 1200,
         },
     }
-    res = requests.post(STAGE1_ENDPOINT, json=payload, timeout=90)
-    res.raise_for_status()
-    return "".join(p.get("text", "") for p in res.json()["candidates"][0]["content"]["parts"])
+    data = post_with_retry(STAGE1_MODELS, PAID_KEY, payload, timeout=90)
+    return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
 
 def call_stage2_free_json(prompt: str, schema: dict) -> dict | list:
-    """Free Project: Full reasoning + structured JSON at $0."""
+    """Free Project: Structured JSON scoring at $0 (with fallback if 3.8-flash is busy)."""
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -91,9 +101,8 @@ def call_stage2_free_json(prompt: str, schema: dict) -> dict | list:
             "responseSchema": schema,
         },
     }
-    res = requests.post(STAGE2_ENDPOINT, json=payload, timeout=120)
-    res.raise_for_status()
-    raw = "".join(p.get("text", "") for p in res.json()["candidates"][0]["content"]["parts"])
+    data = post_with_retry(STAGE2_MODELS, FREE_KEY, payload, timeout=120)
+    raw = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
     return json.loads(raw)
 
 def discover_upcoming_ipos() -> list[str]:
@@ -108,7 +117,7 @@ def discover_upcoming_ipos() -> list[str]:
         f"Extract the clean company names from this list into a JSON array (max 6 items):\n\n{raw_list}",
         {"type": "ARRAY", "items": {"type": "STRING"}},
     )
-    time.sleep(13)  # Stay safely within Free Tier 5 RPM limit
+    time.sleep(13)
     return names[:6]
 
 def process_ipo(company: str) -> dict:
@@ -196,7 +205,7 @@ def main():
         try:
             print(f"Processing {name}...")
             results.append(process_ipo(name))
-            time.sleep(13)  # Respect Free Tier 5 RPM limit
+            time.sleep(13)
         except Exception as e:
             print(f"Error on {name}: {e}")
 
