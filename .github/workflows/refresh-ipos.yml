@@ -1,0 +1,38 @@
+name: Refresh India IPOs Every 2 Days
+
+on:
+  schedule:
+    - cron: "0 3 */2 * *"   # Runs automatically every 2 days at 8:30 AM IST
+  workflow_dispatch:         # Adds a manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update-ipo-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run Gemini 2-Stage IPO Updater
+        env:
+          GEMINI_PAID_KEY: ${{ secrets.GEMINI_PAID_KEY }}
+          GEMINI_FREE_KEY: ${{ secrets.GEMINI_FREE_KEY }}
+        run: python scripts/update_ipos.py
+
+      - name: Save updated IPO list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ipos.json
+          git diff --staged --quiet || git commit -m "chore: update upcoming India IPOs [skip ci]"
+          git push
