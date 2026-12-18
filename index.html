@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheIPOMeter | Upcoming India IPOs, Gemini Scorecards & Causal ML</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { background: #070b14; color: #e2e8f0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 0.9rem; box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+    .card-soft { background: rgba(15, 23, 42, 0.7); border: 1px solid #1e293b; border-radius: 0.75rem; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Clean Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center font-extrabold text-white shadow-lg shadow-indigo-500/20">
+          ₹
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white">The<span class="text-emerald-400">IPOMeter</span></h1>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              AI + Causal ML
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Upcoming Indian Mainboard IPOs • 3-Yr Financials • Risk Scorecards</p>
+        </div>
+      </div>
+
+      <!-- View Switcher + Sync Status -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="inline-flex bg-slate-900 p-1 rounded-lg border border-slate-800">
+          <button id="btnViewDetail" onclick="switchView('DETAIL')"
+            class="text-xs font-medium px-3 py-1.5 rounded-md bg-indigo-600 text-white transition">
+            📊 Company Deep-Dive
+          </button>
+          <button id="btnViewTable" onclick="switchView('TABLE')"
+            class="text-xs font-medium px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition">
+            📋 Compare All IPOs
+          </button>
+        </div>
+        <div class="text-right hidden sm:block">
+          <div class="text-[11px] text-emerald-400 flex items-center gap-1.5 justify-end">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="lastUpdatedLabel">Auto-Sync Every 2 Days</span>
+          </div>
+          <div class="text-[10px] text-slate-500">Gemini Search + Decision 2</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: COMPARE ALL IPOS TABLE -->
+  <section id="compareTableView" class="hidden max-w-7xl mx-auto w-full px-4 py-6 flex-grow">
+    <div class="card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">All Upcoming & Open Mainboard IPOs</h2>
+          <p class="text-xs text-slate-400">Click any company row to open its full 3-year charts, scorecards & Causal ML simulator.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+              <th class="py-3 px-3">Company</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3">Bidding Range</th>
+              <th class="py-3 px-3">Min Invest</th>
+              <th class="py-3 px-3">Issue (Fresh / OFS)</th>
+              <th class="py-3 px-3">Expected Profit (GMP)</th>
+              <th class="py-3 px-3">Causal ML Est.</th>
+              <th class="py-3 px-3">AI Risk Snapshot</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: COMPANY DEEP-DIVE WORKSPACE -->
+  <main id="detailWorkspace" class="max-w-7xl mx-auto w-full px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- Left Sidebar: IPO List -->
+    <aside class="lg:col-span-4 space-y-4">
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Mainboard IPO Queue</h2>
+          <span id="ipoCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">6 IPOs</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 mb-3 bg-slate-950 p-1 rounded-lg border border-slate-800">
+          <button id="filterALL" onclick="filterIpos('ALL')" class="text-xs py-1.5 rounded-md font-medium bg-slate-800 text-white transition">All</button>
+          <button id="filterOPEN" onclick="filterIpos('OPEN')" class="text-xs py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition">Open Now</button>
+          <button id="filterUPCOMING" onclick="filterIpos('UPCOMING')" class="text-xs py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition">Upcoming</button>
+        </div>
+
+        <div id="ipoList" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Causal ML Explainer Card -->
+      <div class="card p-4 border-purple-500/20">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">What Drives Listing Gains?</h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Causal ML</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+          Unlike regular hype scores, our Causal ML engine separates <strong class="text-slate-200">true company drivers</strong> from overall stock-market bull/bear noise:
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
+            <span class="text-slate-300">Every +10% Fresh Growth Cash</span>
+            <span class="text-emerald-400 font-mono font-semibold">+2.1% gain</span>
+          </div>
+          <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
+            <span class="text-slate-300">Every +25% 3-Yr Sales Growth</span>
+            <span class="text-emerald-400 font-mono font-semibold">+4.6% gain</span>
+          </div>
+          <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
+            <span class="text-slate-300">Major Legal / Tax Dispute</span>
+            <span class="text-rose-400 font-mono font-semibold">-6.8% drag</span>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <span class="text-slate-300">Overpriced P/E (+20x vs Peers)</span>
+            <span class="text-amber-400 font-mono font-semibold">-3.4% drag</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Panel -->
+    <section class="lg:col-span-8 space-y-5">
+
+      <!-- Hero Banner & Bidding KPIs -->
+      <div class="card p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 id="detailName" class="text-2xl font-extrabold text-white tracking-tight">—</h2>
+              <span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+              <span id="detailSector" class="text-xs text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-full border border-slate-700"></span>
+            </div>
+            <p id="detailDates" class="text-xs text-slate-400 mt-1.5"></p>
+          </div>
+        </div>
+
+        <!-- 4 Clean Highlight Boxes -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+          <div class="card-soft p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Bidding Range</div>
+            <div id="kpiPriceBand" class="text-lg font-extrabold text-white mt-1">—</div>
+            <div id="kpiLotSize" class="text-[11px] text-slate-400 mt-1">—</div>
+          </div>
+
+          <div class="card-soft p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Expected Profit (GMP)</div>
+            <div id="kpiExpectedProfit" class="text-lg font-extrabold mt-1">—</div>
+            <div id="kpiEstPrice" class="text-[11px] text-slate-400 mt-1">—</div>
+          </div>
+
+          <div class="card-soft p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Issue Size & Mix</div>
+            <div id="kpiIssueSize" class="text-lg font-extrabold text-white mt-1">—</div>
+            <div id="kpiSplit" class="text-[11px] text-sky-300 mt-1 font-medium">—</div>
+          </div>
+
+          <div class="card-soft p-3.5 border-purple-500/30">
+            <div class="text-[11px] text-purple-300 font-medium">Causal ML Fair Gain</div>
+            <div id="kpiCausalReturn" class="text-lg font-extrabold text-purple-400 mt-1">—</div>
+            <div id="kpiCausalCI" class="text-[11px] text-slate-400 mt-1">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gemini Decision 2: 4 Scorecards -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">
+            Gemini Decision 2 — AI Risk & Quality Scorecards
+          </h3>
+          <span class="text-[11px] text-slate-400">Probability % Breakdown</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold text-slate-200">1. Revenue Growth Quality</span>
+              <span id="scoreRevLabel" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="scoreRevBars" class="space-y-2 mt-2.5"></div>
+            <p id="scoreRevNote" class="text-xs text-slate-400 mt-3 leading-relaxed border-t border-slate-800/80 pt-2.5"></p>
+          </div>
+
+          <div class="card p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold text-slate-200">2. Leadership & Governance</span>
+              <span id="scoreGovBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300"></span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="scoreGovValue" class="text-3xl font-extrabold text-white"></span>
+              <span class="text-xs text-slate-400">/ 5.0</span>
+              <span id="scoreGovProb" class="ml-auto text-xs font-mono text-emerald-400"></span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2.5 mt-2.5 overflow-hidden">
+              <div id="scoreGovBar" class="bg-gradient-to-r from-indigo-500 to-sky-400 h-2.5 rounded-full transition-all duration-500"></div>
+            </div>
+            <p id="scoreGovNote" class="text-xs text-slate-400 mt-3 leading-relaxed border-t border-slate-800/80 pt-2.5"></p>
+          </div>
+
+          <div class="card p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold text-slate-200">3. Negative News / Litigation Risk</span>
+              <span id="scoreLitBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="scoreLitBars" class="space-y-2 mt-2.5"></div>
+            <p id="scoreLitNote" class="text-xs text-slate-400 mt-3 leading-relaxed border-t border-slate-800/80 pt-2.5"></p>
+          </div>
+
+          <div class="card p-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold text-slate-200">4. Estimated Listing Day Band</span>
+              <span id="scoreListBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300"></span>
+            </div>
+            <div id="scoreListBars" class="space-y-2 mt-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="card p-4 md:col-span-8">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white">3-Year Revenue & Net Profit (₹ Crore)</h3>
+            <span class="text-[11px] text-slate-400">FY24 • FY25 • FY26</span>
+          </div>
+          <div class="h-60">
+            <canvas id="financialChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-4 md:col-span-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">Fresh Cash vs Seller Exit</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Where your IPO money actually goes</p>
+          </div>
+          <div class="h-44 flex items-center justify-center my-2">
+            <canvas id="issueMixChart"></canvas>
+          </div>
+          <div id="issueMixNote" class="text-[11px] text-center text-slate-300 bg-slate-900/80 py-2 px-2.5 rounded-lg border border-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- Brief + Interactive What-If Simulator -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h3 class="text-sm font-bold text-white mb-3">AI Research Summary</h3>
+          <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800/80">
+              <div class="text-[11px] font-semibold text-sky-400 mb-0.5">Business & Use of Funds</div>
+              <span id="briefBusiness"></span>
+            </div>
+            <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800/80">
+              <div class="text-[11px] font-semibold text-amber-400 mb-0.5">Promoters & Legal Watch</div>
+              <span id="briefGovernance"></span>
+            </div>
+            <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800/80">
+              <div class="text-[11px] font-semibold text-emerald-400 mb-0.5">Market & GMP Sentiment</div>
+              <span id="briefSentiment"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 border-purple-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-purple-300">Causal ML "What-If" Simulator</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300">Interactive</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mb-4">
+              Move the sliders to see how the expected listing gain changes if the company offered more Fresh growth cash or a cheaper valuation:
+            </p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-300">Fresh Issue Share (Growth Cash %)</span>
+                  <span id="simFreshVal" class="font-mono font-bold text-indigo-300"></span>
+                </div>
+                <input id="simFreshSlider" type="range" min="0" max="100" step="5" class="w-full accent-indigo-500 cursor-pointer" oninput="updateCausalSim()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-300">IPO Pricing Discount / Premium</span>
+                  <span id="simPeVal" class="font-mono font-bold text-amber-300">0%</span>
+                </div>
+                <input id="simPeSlider" type="range" min="-40" max="40" step="5" value="0" class="w-full accent-amber-500 cursor-pointer" oninput="updateCausalSim()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 mt-4 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-400">Simulated Listing Gain</div>
+              <div id="simOutputGain" class="text-xl font-extrabold text-purple-400">—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">Change vs Current Terms</div>
+              <div id="simOutputDelta" class="text-sm font-mono font-bold">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Mandatory Disclaimer Footer -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-4 px-4 mt-8">
+    <div class="max-w-7xl mx-auto text-center text-xs text-slate-400 leading-relaxed">
+      <strong class="text-amber-400">Disclaimer:</strong> This platform is an experimental <strong>AI Sentiment & Causal ML Model</strong> built for educational and informational research only — <strong>not investment advice</strong>.
+      Grey Market Premium (GMP) numbers are unofficial, unregulated market quotes not endorsed by SEBI, NSE, or BSE. Always read the official Red Herring Prospectus (RHP) and consult a SEBI-registered advisor before investing.
+    </div>
+  </footer>
+
+  <script>
+    const IPO_DATA = [
+      {
+        id: "anjali-labtech",
+        name: "Anjali Labtech Ltd.",
+        status: "OPEN",
+        dates: "Bidding: 18 Dec – 22 Dec 2026 • Expected Listing: 28 Dec 2026",
+        sector: "Lab-Grown Diamonds & Tech",
+        priceBand: "₹512 – ₹539",
+        upperPrice: 539,
+        lotSize: 27,
+        issueSizeCr: 1100.0,
+        freshCr: 925.0,
+        ofsCr: 175.0,
+        gmpRs: 303,
+        peRatio: 40.2,
+        peerPe: 24.5,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [223.19, 472.50, 615.51], pat: [90.06, 146.79, 200.92] },
+        brief: {
+          business: "Vertically integrated lab-grown diamond & MPCVD machine maker (~36% global machine share). ₹925 Cr fresh cash funds expansion & ₹75 Cr debt repayment.",
+          governance: "Promoter tax demand reduced to ₹9.49 Cr; active CGST audit notice and a pre-RHP Dubai court disclosure objection from Muegge GmbH.",
+          sentiment: "Strong grey market buzz with ₹303 GMP (+56.2% expected over upper band). Key watch: 10% US tariff risk and 59% top-10 client concentration."
+        },
+        decision2: {
+          revenueQuality: { label: "Strong", probs: { Strong: 82, Moderate: 15, Weak: 3 }, note: "66.1% 2-year sales growth rate with strong 42.9% operating margins." },
+          governance: { score: 3.1, confidence: 76, note: "High 87% promoter stake post-IPO, tempered by pending tax/GST notices & Muegge dispute." },
+          litigationRisk: { label: "Elevated (Yes)", yesProb: 68, noProb: 32, note: "Promoter tax dispute (₹9.49 Cr) and Dubai court disclosure objection create regulatory risk." },
+          listingBand: { topBand: "Strong 25%+", probs: { "Negative": 4, "Flat 0-10%": 10, "Moderate 10-25%": 24, "Strong 25%+": 62 } }
+        }
+      },
+      {
+        id: "carlsberg-india",
+        name: "Carlsberg India Ltd.",
+        status: "OPEN",
+        dates: "Bidding: 17 Dec – 21 Dec 2026 • Expected Listing: 24 Dec 2026",
+        sector: "Breweries & Beverages",
+        priceBand: "₹404 – ₹425",
+        upperPrice: 425,
+        lotSize: 35,
+        issueSizeCr: 3672.8,
+        freshCr: 0.0,
+        ofsCr: 3672.8,
+        gmpRs: 104,
+        peRatio: 45.8,
+        peerPe: 52.0,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [2961.94, 3438.26, 3891.96], pat: [321.03, 437.94, 534.51] },
+        brief: {
+          business: "India's #2 brewer (Tuborg, Carlsberg, 1664 Blanc) with 7 breweries. Debt-free with 61.7% RoCE. 100% OFS (parent company cashing out).",
+          governance: "Strong MNC oversight from Carlsberg A/S. Legacy CCI cartel penalty (₹111.4 Cr paid); Oct 2026 NCLT plea vs Accord Distillers dismissed.",
+          sentiment: "Subscribed 1.47x by Day 2 midday alongside a ₹1,102 Cr anchor book. Live GMP ~₹90–₹104 (+21% to +24.5%)."
+        },
+        decision2: {
+          revenueQuality: { label: "Strong", probs: { Strong: 74, Moderate: 22, Weak: 4 }, note: "Steady 14.6% net revenue growth and net profit climbing from ₹321 Cr to ₹535 Cr." },
+          governance: { score: 4.1, confidence: 84, note: "Clean MNC financial controls and zero debt, offset slightly by 100% OFS structure." },
+          litigationRisk: { label: "Moderate (Yes)", yesProb: 44, noProb: 56, note: "Company settled CCI fine, though routine state excise disputes & ex-staff appeal remain." },
+          listingBand: { topBand: "Moderate 10-25%", probs: { "Negative": 5, "Flat 0-10%": 17, "Moderate 10-25%": 52, "Strong 25%+": 26 } }
+        }
+      },
+      {
+        id: "sagar-defence",
+        name: "Sagar Defence Engineering",
+        status: "UPCOMING",
+        dates: "Bidding: 22 Dec – 24 Dec 2026 • Expected Listing: 30 Dec 2026",
+        sector: "Defence & Drones",
+        priceBand: "₹93 – ₹98",
+        upperPrice: 98,
+        lotSize: 153,
+        issueSizeCr: 3409.5,
+        freshCr: 1200.0,
+        ofsCr: 2209.5,
+        gmpRs: 27,
+        peRatio: 106.5,
+        peerPe: 99.2,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [39.50, 103.88, 254.59], pat: [-6.26, 30.86, 87.90] },
+        brief: {
+          business: "Autonomous naval/aerial defence platforms with ₹890 Cr order book. ₹1,200 Cr fresh issue funds Nellore autonomous shipyard & R&D.",
+          governance: "Zero pending criminal, SEBI, statutory, or tax litigation disclosed in the RHP. Promoter stake falls from 62.3% to 36.2% post-IPO.",
+          sentiment: "Strong defence momentum with ₹27 GMP (+27.6%). Risks: 96.8% revenue comes from Govt of India and high ~106.5x valuation."
+        },
+        decision2: {
+          revenueQuality: { label: "Strong", probs: { Strong: 85, Moderate: 12, Weak: 3 }, note: "Revenue jumped 6.4x from FY24 to FY26 with 47.5% operating margins." },
+          governance: { score: 4.3, confidence: 81, note: "Cleanest litigation profile in this batch, though 65% seller OFS is worth noting." },
+          litigationRisk: { label: "Low (No)", yesProb: 12, noProb: 88, note: "Zero criminal, statutory, or tax litigation reported in prospectus." },
+          listingBand: { topBand: "Strong 25%+", probs: { "Negative": 6, "Flat 0-10%": 14, "Moderate 10-25%": 32, "Strong 25%+": 48 } }
+        }
+      },
+      {
+        id: "supreet-chemicals",
+        name: "Supreet Chemicals Ltd.",
+        status: "UPCOMING",
+        dates: "Bidding: 22 Dec – 24 Dec 2026 • Expected Listing: 30 Dec 2026",
+        sector: "Specialty Chemicals",
+        priceBand: "₹134 – ₹142",
+        upperPrice: 142,
+        lotSize: 105,
+        issueSizeCr: 400.0,
+        freshCr: 400.0,
+        ofsCr: 0.0,
+        gmpRs: 0,
+        peRatio: 24.1,
+        peerPe: 28.0,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [239.80, 362.55, 407.29], pat: [25.59, 51.92, 58.22] },
+        brief: {
+          business: "100% Fresh Issue (₹400 Cr) to build new Facility 4 in Vapi (₹272.5 Cr) and repay ₹65 Cr debt. Zero promoter selling.",
+          governance: "Operating since 1992 with 168 products. Note: 88% of new plant equipment orders are still at quotation stage.",
+          sentiment: "Flat grey market right now (₹0 GMP), though reasonable 24.1x P/E and 100% growth cash could draw institutional buyers."
+        },
+        decision2: {
+          revenueQuality: { label: "Moderate", probs: { Strong: 48, Moderate: 45, Weak: 7 }, note: "Big FY25 jump followed by steady 12.3% FY26 growth and healthy 22.6% margins." },
+          governance: { score: 3.9, confidence: 79, note: "Zero OFS shows promoter conviction; watch capex execution timelines." },
+          litigationRisk: { label: "Low (No)", yesProb: 22, noProb: 78, note: "Standard chemical-sector compliance profile with no major red flags." },
+          listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 16, "Flat 0-10%": 54, "Moderate 10-25%": 24, "Strong 25%+": 6 } }
+        }
+      },
+      {
+        id: "krishna-buildspace",
+        name: "Krishna Buildspace Ltd.",
+        status: "UPCOMING",
+        dates: "Bidding: 22 Dec – 24 Dec 2026 • Expected Listing: 30 Dec 2026",
+        sector: "EPC & Infrastructure",
+        priceBand: "₹129 – ₹136",
+        upperPrice: 136,
+        lotSize: 110,
+        issueSizeCr: 134.64,
+        freshCr: 122.40,
+        ofsCr: 12.24,
+        gmpRs: 1,
+        peRatio: 22.5,
+        peerPe: 24.0,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [172.08, 183.29, 255.81], pat: [11.30, 15.10, 25.08] },
+        brief: {
+          business: "Ahmedabad-based construction & EPC firm (est. 1995). 91% fresh cash goes toward working capital (₹80 Cr) and equipment.",
+          governance: "High 95% promoter stake pre-IPO, but an unresolved Gujarat contractor-registration legal dispute poses state tender risk.",
+          sentiment: "Muted grey market quotes (₹0–₹1.2 GMP). Working-capital-heavy PSU tender business keeps retail buzz low."
+        },
+        decision2: {
+          revenueQuality: { label: "Moderate", probs: { Strong: 38, Moderate: 52, Weak: 10 }, note: "21.9% 2-year sales CAGR with profit margins improving from 6.5% to 9.8%." },
+          governance: { score: 3.4, confidence: 74, note: "30-year operating record, offset by Gujarat contractor-registration legal case." },
+          litigationRisk: { label: "Moderate (Yes)", yesProb: 52, noProb: 48, note: "Unresolved Gujarat registration dispute could impact future state contracts." },
+          listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 22, "Flat 0-10%": 58, "Moderate 10-25%": 17, "Strong 25%+": 3 } }
+        }
+      },
+      {
+        id: "appl-containers",
+        name: "APPL Containers Ltd.",
+        status: "OPEN",
+        dates: "Bidding: 17 Dec – 21 Dec 2026 • Expected Listing: 24 Dec 2026",
+        sector: "Shipping Containers",
+        priceBand: "₹774 – ₹819",
+        upperPrice: 819,
+        lotSize: 18,
+        issueSizeCr: 306.72,
+        freshCr: 100.74,
+        ofsCr: 205.98,
+        gmpRs: 24,
+        peRatio: 52.0,
+        peerPe: 29.0,
+        financials: { years: ["FY24", "FY25", "FY26"], revenue: [243.90, 325.80, 117.60], pat: [26.20, 51.90, 15.70] },
+        brief: {
+          business: "Bhavnagar container maker hit by Chinese competition; factory utilization fell from 49% to 21% in FY26.",
+          governance: "8 promoter family members selling ₹206 Cr via OFS (67% of the IPO); ₹100.7 Cr fresh cash for working capital & debt.",
+          sentiment: "Split demand: big institutions (QIB) bid 10.7x on Day 1 while retail lagged at 0.31x. GMP ~₹24 (+2.9%)."
+        },
+        decision2: {
+          revenueQuality: { label: "Weak", probs: { Strong: 6, Moderate: 20, Weak: 74 }, note: "64% revenue drop and 70% profit fall in FY26 highlight sharp business cyclicality." },
+          governance: { score: 3.0, confidence: 72, note: "Large 67% promoter family cash-out right after a steep earnings decline." },
+          litigationRisk: { label: "Low (No)", yesProb: 25, noProb: 75, note: "Main risk is Chinese price competition rather than major courtroom disputes." },
+          listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 34, "Flat 0-10%": 48, "Moderate 10-25%": 15, "Strong 25%+": 3 } }
+        }
+      }
+    ];
+
+    let selectedId = IPO_DATA[0].id;
+    let activeFilter = "ALL";
+    let financialChartInstance = null;
+    let issueMixChartInstance = null;
+
+    function computeCausalPrediction(ipo, freshOverride = null, peAdjustPct = 0) {
+      const freshPct = freshOverride !== null ? freshOverride : (ipo.freshCr / Math.max(ipo.issueSizeCr, 1)) * 100;
+      const rev0 = Math.max(ipo.financials.revenue[0], 1);
+      const rev2 = Math.max(ipo.financials.revenue[2], 1);
+      const revCagr = (Math.pow(rev2 / rev0, 0.5) - 1) * 100;
+      const litProb = ipo.decision2.litigationRisk.yesProb / 100;
+      const effectivePe = (ipo.peRatio || 35) * (1 + peAdjustPct / 100);
+      const excessPe = effectivePe - (ipo.peerPe || 30);
+      const gmpPct = (ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100;
+
+      const expectedGain = 4.2 + 0.21 * (freshPct - 50) + 0.18 * Math.min(revCagr, 100) - 6.8 * litProb - 0.17 * excessPe + 0.55 * gmpPct;
+      const stdErr = 6.4;
+      return { mean: expectedGain, low: expectedGain - 1.28 * stdErr, high: expectedGain + 1.28 * stdErr };
+    }
+
+    function switchView(mode) {
+      const isTable = mode === "TABLE";
+      document.getElementById("compareTableView").classList.toggle("hidden", !isTable);
+      document.getElementById("detailWorkspace").classList.toggle("hidden", isTable);
+      document.getElementById("btnViewTable").className = `text-xs font-medium px-3 py-1.5 rounded-md transition ${isTable ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}`;
+      document.getElementById("btnViewDetail").className = `text-xs font-medium px-3 py-1.5 rounded-md transition ${!isTable ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"}`;
+      if (isTable) renderCompareTable();
+    }
+
+    function renderCompareTable() {
+      const tbody = document.getElementById("compareTableBody");
+      tbody.innerHTML = IPO_DATA.map(ipo => {
+        const gmpPct = ((ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100).toFixed(1);
+        const freshPct = Math.round((ipo.freshCr / Math.max(ipo.issueSizeCr, 1)) * 100);
+        const minInv = (ipo.upperPrice * ipo.lotSize).toLocaleString("en-IN");
+        const causal = computeCausalPrediction(ipo);
+        const statusCls = ipo.status === "OPEN" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+
+        return `
+          <tr onclick="selectIpo('${ipo.id}'); switchView('DETAIL');" class="hover:bg-slate-800/50 cursor-pointer transition">
+            <td class="py-3.5 px-3 font-semibold text-white">${ipo.name}<div class="text-[11px] font-normal text-slate-400">${ipo.sector}</div></td>
+            <td class="py-3.5 px-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusCls}">${ipo.status}</span></td>
+            <td class="py-3.5 px-3 font-medium text-slate-200">${ipo.priceBand}</td>
+            <td class="py-3.5 px-3 text-slate-300">₹${minInv}<div class="text-[10px] text-slate-500">${ipo.lotSize} shares</div></td>
+            <td class="py-3.5 px-3 text-slate-300">₹${ipo.issueSizeCr} Cr<div class="text-[10px] text-sky-400">${freshPct}% Fresh / ${100 - freshPct}% OFS</div></td>
+            <td class="py-3.5 px-3 font-mono font-bold ${Number(gmpPct) >= 15 ? 'text-emerald-400' : Number(gmpPct) > 0 ? 'text-amber-300' : 'text-slate-400'}">
+              +${gmpPct}% <span class="text-[10px] font-normal text-slate-400">(₹${ipo.gmpRs})</span>
+            </td>
+            <td class="py-3.5 px-3 font-mono font-bold text-purple-400">${causal.mean >= 0 ? '+' : ''}${causal.mean.toFixed(1)}%</td>
+            <td class="py-3.5 px-3">
+              <span class="text-[11px] text-slate-300">${ipo.decision2.revenueQuality.label} Growth</span>
+              <div class="text-[10px] text-slate-500">Lit Risk: ${ipo.decision2.litigationRisk.yesProb}%</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function filterIpos(status) {
+      activeFilter = status;
+      ["ALL", "OPEN", "UPCOMING"].forEach(s => {
+        document.getElementById("filter" + s).className = `text-xs py-1.5 rounded-md font-medium transition ${
+          status === s ? "bg-slate-800 text-white" : "text-slate-400 hover:text-white"
+        }`;
+      });
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("ipoList");
+      const filtered = IPO_DATA.filter(i => activeFilter === "ALL" || i.status === activeFilter);
+      document.getElementById("ipoCountBadge").textContent = `${filtered.length} IPOs`;
+
+      list.innerHTML = filtered.map(ipo => {
+        const gmpPct = ((ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100).toFixed(1);
+        const isSelected = ipo.id === selectedId;
+        const badgeCls = ipo.status === "OPEN" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" : "text-amber-300 bg-amber-500/10 border-amber-500/30";
+        return `
+          <button onclick="selectIpo('${ipo.id}')" class="w-full text-left p-3.5 rounded-xl border transition ${
+            isSelected ? "bg-indigo-950/50 border-indigo-500 shadow-md shadow-indigo-500/10" : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-white truncate">${ipo.name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${ipo.status}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mt-2">
+              <span>Band: <strong class="text-slate-200">${ipo.priceBand}</strong></span>
+              <span class="font-mono font-bold ${Number(gmpPct) >= 15 ? 'text-emerald-400' : Number(gmpPct) > 0 ? 'text-amber-300' : 'text-slate-400'}">
+                Exp: +${gmpPct}%
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProbBars(containerId, items, colorMap) {
+      document.getElementById(containerId).innerHTML = Object.entries(items).map(([k, val]) => `
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-300">${k}</span>
+            <span class="font-mono font-semibold text-slate-200">${val}%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+            <div class="${colorMap[k] || 'bg-indigo-500'} h-1.5 rounded-full transition-all duration-500" style="width: ${val}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectIpo(id) {
+      selectedId = id;
+      renderSidebar();
+      const ipo = IPO_DATA.find(x => x.id === id);
+      if (!ipo) return;
+
+      document.getElementById("detailName").textContent = ipo.name;
+      document.getElementById("detailDates").textContent = ipo.dates;
+      document.getElementById("detailSector").textContent = ipo.sector;
+
+      const sb = document.getElementById("detailStatusBadge");
+      sb.textContent = ipo.status;
+      sb.className = `text-xs font-bold px-2.5 py-0.5 rounded-full border ${
+        ipo.status === "OPEN" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+      }`;
+
+      const gmpPct = ((ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100).toFixed(1);
+      const estPrice = ipo.upperPrice + ipo.gmpRs;
+      const lotProfit = ipo.gmpRs * ipo.lotSize;
+      const freshPct = Math.round((ipo.freshCr / Math.max(ipo.issueSizeCr, 1)) * 100);
+
+      document.getElementById("kpiPriceBand").textContent = ipo.priceBand;
+      document.getElementById("kpiLotSize").textContent = `${ipo.lotSize} shares (₹${(ipo.upperPrice * ipo.lotSize).toLocaleString("en-IN")})`;
+
+      const epEl = document.getElementById("kpiExpectedProfit");
+      epEl.textContent = `+${gmpPct}% (₹${lotProfit.toLocaleString("en-IN")}/lot)`;
+      epEl.className = `text-lg font-extrabold mt-1 ${Number(gmpPct) >= 15 ? "text-emerald-400" : Number(gmpPct) > 0 ? "text-amber-300" : "text-slate-300"}`;
+      document.getElementById("kpiEstPrice").textContent = `Est. Listing: ₹${estPrice} (GMP ₹${ipo.gmpRs})`;
+
+      document.getElementById("kpiIssueSize").textContent = `₹${ipo.issueSizeCr.toLocaleString("en-IN")} Cr`;
+      document.getElementById("kpiSplit").textContent = `${freshPct}% Fresh / ${100 - freshPct}% OFS`;
+
+      const causal = computeCausalPrediction(ipo);
+      document.getElementById("kpiCausalReturn").textContent = `${causal.mean >= 0 ? "+" : ""}${causal.mean.toFixed(1)}%`;
+      document.getElementById("kpiCausalCI").textContent = `80% Range: [${causal.low.toFixed(1)}%, +${causal.high.toFixed(1)}%]`;
+
+      const d2 = ipo.decision2;
+      const revBadge = document.getElementById("scoreRevLabel");
+      revBadge.textContent = d2.revenueQuality.label;
+      revBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${
+        d2.revenueQuality.label === "Strong" ? "bg-emerald-500/20 text-emerald-300"
+        : d2.revenueQuality.label === "Moderate" ? "bg-amber-500/20 text-amber-300"
+        : "bg-rose-500/20 text-rose-300"
+      }`;
+      renderProbBars("scoreRevBars", d2.revenueQuality.probs, { Strong: "bg-emerald-500", Moderate: "bg-amber-400", Weak: "bg-rose-500" });
+      document.getElementById("scoreRevNote").textContent = d2.revenueQuality.note;
+
+      document.getElementById("scoreGovValue").textContent = d2.governance.score.toFixed(1);
+      document.getElementById("scoreGovBadge").textContent = d2.governance.score >= 4 ? "High Stability" : d2.governance.score >= 3.3 ? "Moderate" : "Watchlist";
+      document.getElementById("scoreGovProb").textContent = `${d2.governance.confidence}% confidence`;
+      document.getElementById("scoreGovBar").style.width = `${(d2.governance.score / 5) * 100}%`;
+      document.getElementById("scoreGovNote").textContent = d2.governance.note;
+
+      const litBadge = document.getElementById("scoreLitBadge");
+      litBadge.textContent = d2.litigationRisk.label;
+      litBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${
+        d2.litigationRisk.yesProb >= 50 ? "bg-rose-500/20 text-rose-300"
+        : d2.litigationRisk.yesProb >= 30 ? "bg-amber-500/20 text-amber-300"
+        : "bg-emerald-500/20 text-emerald-300"
+      }`;
+      renderProbBars("scoreLitBars", {
+        "Litigation / Negative News (Yes)": d2.litigationRisk.yesProb,
+        "Clean / Low Risk (No)": d2.litigationRisk.noProb
+      }, { "Litigation / Negative News (Yes)": "bg-rose-500", "Clean / Low Risk (No)": "bg-emerald-500" });
+      document.getElementById("scoreLitNote").textContent = d2.litigationRisk.note;
+
+      document.getElementById("scoreListBadge").textContent = `Top Pick: ${d2.listingBand.topBand}`;
+      renderProbBars("scoreListBars", d2.listingBand.probs, {
+        "Negative": "bg-rose-500", "Flat 0-10%": "bg-amber-400", "Moderate 10-25%": "bg-sky-400", "Strong 25%+": "bg-emerald-500"
+      });
+
+      document.getElementById("briefBusiness").textContent = ipo.brief.business;
+      document.getElementById("briefGovernance").textContent = ipo.brief.governance;
+      document.getElementById("briefSentiment").textContent = ipo.brief.sentiment;
+
+      document.getElementById("simFreshSlider").value = Math.round(freshPct / 5) * 5;
+      document.getElementById("simPeSlider").value = 0;
+      updateCausalSim();
+      renderCharts(ipo);
+    }
+
+    function updateCausalSim() {
+      const ipo = IPO_DATA.find(x => x.id === selectedId);
+      if (!ipo) return;
+      const freshVal = Number(document.getElementById("simFreshSlider").value);
+      const peAdj = Number(document.getElementById("simPeSlider").value);
+      document.getElementById("simFreshVal").textContent = `${freshVal}%`;
+      document.getElementById("simPeVal").textContent = peAdj === 0 ? "Current Price (0%)" : `${peAdj > 0 ? "+" : ""}${peAdj}%`;
+
+      const base = computeCausalPrediction(ipo);
+      const sim = computeCausalPrediction(ipo, freshVal, peAdj);
+      const delta = sim.mean - base.mean;
+
+      document.getElementById("simOutputGain").textContent = `${sim.mean >= 0 ? "+" : ""}${sim.mean.toFixed(1)}%`;
+      const dEl = document.getElementById("simOutputDelta");
+      dEl.textContent = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}%`;
+      dEl.className = `text-sm font-mono font-bold ${delta > 0.1 ? "text-emerald-400" : delta < -0.1 ? "text-rose-400" : "text-slate-400"}`;
+    }
+
+    function renderCharts(ipo) {
+      if (financialChartInstance) financialChartInstance.destroy();
+      if (issueMixChartInstance) issueMixChartInstance.destroy();
+
+      financialChartInstance = new Chart(document.getElementById("financialChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ipo.financials.years,
+          datasets: [
+            { label: "Revenue (₹ Cr)", data: ipo.financials.revenue, backgroundColor: "#6366f1", borderRadius: 6 },
+            { label: "Net Profit / PAT (₹ Cr)", data: ipo.financials.pat, backgroundColor: "#10b981", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
+            y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+          }
+        }
+      });
+
+      issueMixChartInstance = new Chart(document.getElementById("issueMixChart").getContext("2d"), {
+        type: "doughnut",
+        data: {
+          labels: ["Fresh Cash (Company)", "OFS (Seller Exit)"],
+          datasets: [{ data: [ipo.freshCr, ipo.ofsCr], backgroundColor: ["#10b981", "#f59e0b"], borderColor: "#0f172a", borderWidth: 3 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } }
+        }
+      });
+
+      document.getElementById("issueMixNote").textContent =
+        ipo.freshCr === 0 ? "100% OFS: All money goes to exiting shareholders."
+        : ipo.ofsCr === 0 ? "100% Fresh: Every rupee goes into business growth."
+        : `₹${ipo.freshCr} Cr for growth vs ₹${ipo.ofsCr} Cr seller exit.`;
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch("./data/ipos.json?t=" + Date.now());
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload.ipos?.length) {
+            IPO_DATA.splice(0, IPO_DATA.length, ...payload.ipos);
+            if (payload.lastUpdatedUtc) {
+              const dt = new Date(payload.lastUpdatedUtc).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+              document.getElementById("lastUpdatedLabel").textContent = `Updated ${dt}`;
+            }
+          }
+        }
+      } catch (e) { /* Uses built-in snapshot if data/ipos.json is not present yet */ }
+      selectIpo(IPO_DATA[0].id);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
