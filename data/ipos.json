@@ -1,90 +1,21 @@
 {
-  "lastUpdatedUtc": "2026-12-18T19:38:37.377939+00:00",
+  "lastUpdatedUtc": "2026-12-18T20:03:20.604581+00:00",
   "ipos": [
     {
-      "id": "anjali-labtech-limited",
-      "name": "Anjali Labtech Limited",
-      "status": "OPEN",
-      "dates": "December 18, 2026 – December 22, 2026",
-      "sector": "Gems, Jewellery and Watches / Lab-Grown Diamonds",
-      "priceBand": "₹512 to ₹539",
-      "upperPrice": 539,
-      "lotSize": 27,
-      "issueSizeCr": 1100.0,
-      "freshCr": 925.0,
-      "ofsCr": 175.0,
-      "gmpRs": 275,
-      "peRatio": 44.84,
-      "peerPe": 19.9,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          223.19,
-          472.5,
-          615.51
-        ],
-        "pat": [
-          90.06,
-          146.79,
-          200.92
-        ]
-      },
-      "brief": {
-        "business": "Anjali Labtech Limited operates in the gems, jewellery, and watches sector, specifically focusing on lab-grown diamonds technology and manufacturing, including vertical integration across MPCVD machine manufacturing and raw LGD synthesis.",
-        "governance": "Promoted by Mr. Rajnikant M. Radadiya, Mr. Sandipbhai Madhubhai Radadiya, and Mr. Gopal Chunibhai Radadiya, the company converted from a private limited entity to a public limited company with experienced leadership.",
-        "sentiment": "The IPO opened to a positive response on Day 1 with an overall subscription of 2.93x, supported by a strong grey market premium around ₹275 per share."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 70,
-            "Moderate": 25,
-            "Weak": 5
-          },
-          "note": "Strong consistent revenue and PAT growth over the last three fiscal years."
-        },
-        "governance": {
-          "score": 4,
-          "confidence": 75,
-          "note": "Ordinary course civil/tax litigations and tax notices concerning promoters exist, but governance structure is generally sound."
-        },
-        "litigationRisk": {
-          "label": "Low Risk",
-          "yesProb": 25,
-          "noProb": 75,
-          "note": "Includes material direct/indirect tax considerations and procedural GST inquiries, typical of expanding companies."
-        },
-        "listingBand": {
-          "topBand": "Strong 25%+",
-          "probs": {
-            "Negative": 5,
-            "Flat 0-10%": 15,
-            "Moderate 10-25%": 25,
-            "Strong 25%+": 55
-          }
-        }
-      }
-    },
-    {
-      "id": "carlsberg-india-limited",
-      "name": "Carlsberg India Limited",
-      "status": "OPEN",
-      "dates": "Dec 17 - Dec 21, 2026",
-      "sector": "Alcoholic Beverages (Alcobev) / Brewery",
-      "priceBand": "404 - 425",
-      "upperPrice": 425,
-      "lotSize": 35,
-      "issueSizeCr": 3672.8,
+      "id": "svatantra-microfin-limited",
+      "name": "Svatantra Microfin Limited",
+      "status": "UPCOMING",
+      "dates": "Dates TBA",
+      "sector": "Mainboard IPO",
+      "priceBand": "0",
+      "upperPrice": 0,
+      "lotSize": 0,
+      "issueSizeCr": 0,
       "freshCr": 0,
-      "ofsCr": 3672.8,
-      "gmpRs": 105,
-      "peRatio": 45.4,
-      "peerPe": 90.8,
+      "ofsCr": 0,
+      "gmpRs": 0,
+      "peRatio": 35,
+      "peerPe": 30,
       "financials": {
         "years": [
           "FY24",
@@ -92,137 +23,68 @@
           "FY26"
         ],
         "revenue": [
-          2961.4,
-          3400.0,
-          3892.0
+          0,
+          0,
+          0
         ],
         "pat": [
-          321.03,
-          430.0,
-          534.5
+          0,
+          0,
+          0
         ]
       },
       "brief": {
-        "business": "Carlsberg India Limited is a prominent alcoholic beverages and brewery company operating in India, known for popular beer brands and strong premium product adoption.",
-        "governance": "The company maintains standard promoter holdings with Carlsberg A/S and South Asian Breweries Pte. Ltd., adjusting post-issue to 85.0% public float of 15%.",
-        "sentiment": "The IPO is fully subscribed around 2.02x to 2.32x with strong interest from HNI and retail categories, alongside a positive GMP indicating a healthy premium."
+        "business": "",
+        "governance": "",
+        "sentiment": ""
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 70,
-            "Moderate": 25,
-            "Weak": 5
+            "Strong": 53,
+            "Moderate": 26,
+            "Weak": 21
           },
-          "note": "Demonstrates solid financial performance with robust revenue and PAT growth leading to FY26."
+          "note": ""
         },
         "governance": {
-          "score": 3,
-          "confidence": 75,
-          "note": "Faces environmental and regulatory scrutiny, including pollution notices for Mysuru brewery and substantial state tax/excise demands."
+          "score": 3.4,
+          "confidence": 59,
+          "note": ""
         },
         "litigationRisk": {
-          "label": "Moderate",
-          "yesProb": 60,
-          "noProb": 40,
-          "note": "Includes operational notices and state tax/excise claims like a ₹130.06 Crore West Bengal hologram demand."
+          "label": "Moderate (Yes)",
+          "yesProb": 54,
+          "noProb": 46,
+          "note": ""
         },
         "listingBand": {
-          "topBand": "Moderate 10-25%",
+          "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 5,
-            "Flat 0-10%": 15,
-            "Moderate 10-25%": 60,
-            "Strong 25%+": 20
-          }
-        }
-      }
-    },
-    {
-      "id": "hotel-polo-towers-limited",
-      "name": "Hotel Polo Towers Limited",
-      "status": "OPEN",
-      "dates": "Dec 17 - Dec 21, 2026",
-      "sector": "Hotels, Resorts & Hospitality",
-      "priceBand": "₹255 - ₹268",
-      "upperPrice": 268,
-      "lotSize": 55,
-      "issueSizeCr": 418,
-      "freshCr": 250,
-      "ofsCr": 168,
-      "gmpRs": 0,
-      "peRatio": 91.5,
-      "peerPe": 46.05,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          89.93,
-          117.97,
-          131.26
-        ],
-        "pat": [
-          12.0,
-          22.09,
-          21.67
-        ]
-      },
-      "brief": {
-        "business": "Hotel Polo Towers Limited operates hotels, resorts, and hospitality properties in India with expanding regional footprints.",
-        "governance": "Promoters face historical legacy investigations and regulatory scrutiny which lowers governance transparency.",
-        "sentiment": "Demand is cautious due to very high valuations and litigation overhang."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Moderate",
-          "probs": {
-            "Strong": 30,
-            "Moderate": 50,
-            "Weak": 20
-          },
-          "note": "Steady revenue growth but FY26 net profit witnessed a slight dip."
-        },
-        "governance": {
-          "score": 2,
-          "confidence": 45,
-          "note": "SFIO, ED, and CBI mentions in RHP require caution."
-        },
-        "litigationRisk": {
-          "label": "High Risk",
-          "yesProb": 60,
-          "noProb": 40,
-          "note": "Ongoing eviction and multi-crore property disputes."
-        },
-        "listingBand": {
-          "topBand": "Moderate 10-25%",
-          "probs": {
-            "Negative": 20,
-            "Flat 0-10%": 30,
-            "Moderate 10-25%": 40,
-            "Strong 25%+": 10
+            "Negative": 15,
+            "Flat 0-10%": 34,
+            "Moderate 10-25%": 34,
+            "Strong 25%+": 17
           }
         }
       }
     },
     {
       "id": "appl-containers-limited",
-      "name": "Appl Containers Limited",
+      "name": "APPL Containers Limited",
       "status": "OPEN",
       "dates": "December 17, 2026 – December 21, 2026",
-      "sector": "Industrial Goods / Container Manufacturing & Logistics Infrastructure",
-      "priceBand": "774-819",
+      "sector": "Logistics / Container Manufacturing",
+      "priceBand": "₹774 to ₹819",
       "upperPrice": 819,
       "lotSize": 18,
       "issueSizeCr": 306.72,
       "freshCr": 100.74,
       "ofsCr": 205.98,
-      "gmpRs": 22,
-      "peRatio": 77.8,
-      "peerPe": 45,
+      "gmpRs": 26,
+      "peRatio": 77.84,
+      "peerPe": 44.8,
       "financials": {
         "years": [
           "FY24",
@@ -241,57 +103,57 @@
         ]
       },
       "brief": {
-        "business": "Appl Containers Limited manufactures industrial containers and offers logistics infrastructure, but faces a sharp drop in FY26 revenue following the completion of a major order cycle and low capacity utilization.",
-        "governance": "Promoted by Hasmukhbhai and Vallabhbhai Meghjibhai Viradiya with promoter holding reducing from 96 percent to 71.4 percent post-IPO.",
-        "sentiment": "Subscribed 3.73 times overall by Day 2, anchored by QIBs, with a low grey market premium of around 22 rupees."
+        "business": "Manufactures industrial and shipping containers, with fresh issue proceeds aimed at working capital and debt repayment.",
+        "governance": "Promoted by 8 members of the Viradiya family, led by founders Hasmukhbhai and Vallabhbhai Viradiya.",
+        "sentiment": "Indicative GMP is ₹26 (+3.17%), though valuation is expensive at 77.84x P/E compared to peers."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Weak",
           "probs": {
-            "Strong": 10,
-            "Moderate": 30,
-            "Weak": 60
+            "Strong": 1,
+            "Moderate": 3,
+            "Weak": 96
           },
-          "note": "Sharp decline in FY26 revenue and PAT due to completion of a major container order cycle."
+          "note": "Revenue and PAT dropped sharply in FY26 due to order completion, a 2.5-month plant shutdown, and Chinese competition."
         },
         "governance": {
-          "score": 3,
-          "confidence": 70,
-          "note": "Standard operational and indirect tax-related litigations typical for manufacturing firms."
+          "score": 2.9,
+          "confidence": 68,
+          "note": ""
         },
         "litigationRisk": {
-          "label": "Low Risk",
-          "yesProb": 30,
-          "noProb": 70,
-          "note": "No critical showstoppers or alarming regulatory blocks identified."
+          "label": "Low (No)",
+          "yesProb": 33,
+          "noProb": 67,
+          "note": ""
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 25,
-            "Flat 0-10%": 50,
-            "Moderate 10-25%": 20,
-            "Strong 25%+": 5
+            "Negative": 22,
+            "Flat 0-10%": 66,
+            "Moderate 10-25%": 9,
+            "Strong 25%+": 2
           }
         }
       }
     },
     {
-      "id": "krishna-buildspace-limited",
-      "name": "Krishna Buildspace Limited",
-      "status": "UPCOMING",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Construction / EPC",
-      "priceBand": "₹129 to ₹136",
-      "upperPrice": 136,
-      "lotSize": 110,
-      "issueSizeCr": 134.64,
-      "freshCr": 122.4,
-      "ofsCr": 12.24,
-      "gmpRs": 7,
-      "peRatio": 43.1,
-      "peerPe": 25.0,
+      "id": "hotel-polo-towers-limited",
+      "name": "Hotel Polo Towers Limited",
+      "status": "OPEN",
+      "dates": "Dates TBA",
+      "sector": "Hospitality (Hotels & Resorts)",
+      "priceBand": "₹255 – ₹268",
+      "upperPrice": 268,
+      "lotSize": 55,
+      "issueSizeCr": 418.0,
+      "freshCr": 250.0,
+      "ofsCr": 168.0,
+      "gmpRs": 0,
+      "peRatio": 35,
+      "peerPe": 30,
       "financials": {
         "years": [
           "FY24",
@@ -299,49 +161,49 @@
           "FY26"
         ],
         "revenue": [
-          172.76,
-          184.53,
-          256.9
+          89.93,
+          117.97,
+          131.26
         ],
         "pat": [
-          11.3,
-          15.1,
-          25.08
+          12.0,
+          22.09,
+          21.67
         ]
       },
       "brief": {
-        "business": "Construction and Engineering, Procurement and Construction (EPC) services.",
-        "governance": "Promoter-led company with standard disclosures and regular board structures typical of EPC firms.",
-        "sentiment": "Upcoming issue with mild early grey market interest and no subscription data yet."
+        "business": "",
+        "governance": "",
+        "sentiment": ""
       },
       "decision2": {
         "revenueQuality": {
-          "label": "Strong",
+          "label": "Moderate",
           "probs": {
-            "Strong": 60,
-            "Moderate": 30,
-            "Weak": 10
+            "Strong": 26,
+            "Moderate": 71,
+            "Weak": 3
           },
-          "note": "Consistent top-line and bottom-line growth over the last three fiscal years."
+          "note": ""
         },
         "governance": {
-          "score": 3,
-          "confidence": 70,
-          "note": "Standard governance structure with typical industry risks and contingent liabilities."
+          "score": 2.9,
+          "confidence": 67,
+          "note": ""
         },
         "litigationRisk": {
-          "label": "Moderate",
-          "yesProb": 35,
-          "noProb": 65,
-          "note": "Standard commercial, regulatory, and tax disputes typical of construction companies."
+          "label": "Moderate (Yes)",
+          "yesProb": 46,
+          "noProb": 54,
+          "note": ""
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 10,
+            "Negative": 36,
             "Flat 0-10%": 50,
-            "Moderate 10-25%": 25,
-            "Strong 25%+": 15
+            "Moderate 10-25%": 10,
+            "Strong 25%+": 3
           }
         }
       }
