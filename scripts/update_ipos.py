@@ -12,8 +12,8 @@ EXTRACT_MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
 DECISIONS_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 
 PREFERRED_SOURCES = (
-    "Prefer authoritative Indian IPO & RHP sources: Groww, INDmoney, Economic Times, "
-    "Chittorgarh, Zerodha IPO, InvestorGain, IPO Watch (for GMP & subscription), "
+    "Prefer authoritative Indian IPO & RHP sources: Groww (especially its Strengths/Pros & Risks/Cons section), "
+    "INDmoney, Economic Times, Chittorgarh, Zerodha IPO, InvestorGain, IPO Watch (for GMP & subscription), "
     "Moneycontrol, Livemint, Business Standard, NSE/BSE filings, and SEBI RHP summaries."
 )
 
@@ -106,7 +106,7 @@ def call_gemini4_search(prompt: str) -> str:
         "tools": [{"google_search": {}}],
         "generationConfig": {
             "thinkingConfig": {"thinkingLevel": "low"},
-            "maxOutputTokens": 1200,
+            "maxOutputTokens": 1500,
         },
     }
     data = post_gemini(GEMINI4_SEARCH_MODELS, payload, timeout=40)
@@ -125,7 +125,6 @@ def call_paid_json(prompt: str, schema: dict) -> dict | list:
     return json.loads(raw)
 
 def score_with_decision2_or_fallback(brief: str) -> dict:
-    """Calls real gemini-decision-2 on Paid Tier; falls back to Flash-Lite if safety filter returns 400."""
     payload = {
         "model": "gemini-decision-2",
         "input": brief,
@@ -213,32 +212,52 @@ def discover_upcoming_ipos() -> list[str]:
     log("Step 1: Gemini 4 searching for OPEN & UPCOMING Indian Mainboard IPOs...")
     raw_list = call_gemini4_search(
         f"As of {today}, list up to 6 currently OPEN or UPCOMING Indian Mainboard IPOs "
-        "on NSE/BSE (not SME IPOs) that have announced dates or price bands. "
-        f"{PREFERRED_SOURCES} Give only the company names as a plain bulleted list."
+        "on NSE/BSE (not SME IPOs) that have ALREADY announced an official price band (in Rs) and bidding dates. "
+        "Do NOT include unannounced rumored IPOs, headings, or 'Not Available'. "
+        f"{PREFERRED_SOURCES} Return only the company names as a plain bulleted list."
     )
     names = call_paid_json(
-        f"Extract the clean company names from this list into a JSON array (max 6 items):\n\n{raw_list}",
+        "Extract ONLY valid real company names from this list into a JSON array (max 6 items). "
+        f"Ignore any 'Not Available', 'None', or placeholder text:\n\n{raw_list}",
         {"type": "ARRAY", "items": {"type": "STRING"}},
     )
-    return names[:6]
+    clean_names = [
+        n.strip() for n in names
+        if n and not any(bad in n.lower() for bad in ("not available", "unknown", "none", "n/a", "tba"))
+    ]
+    return clean_names[:6]
 
 def process_ipo(company: str) -> dict:
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     brief = call_gemini4_search(
         f"As of {today}, research the Indian Mainboard IPO '{company}'. {PREFERRED_SOURCES}\n"
-        "Provide exact verified numbers:\n"
+        "Provide exact verified numbers and Groww/RHP Pros & Cons:\n"
         "1. Status (OPEN or UPCOMING), bidding dates, expected listing date, sector.\n"
         "2. Price band (Rs), upper price, lot size, total issue size (Rs Cr), Fresh Issue (Rs Cr), OFS (Rs Cr).\n"
         "3. Latest indicative GMP (Rs), subscription status, P/E ratio and industry peer P/E.\n"
         "4. Last 3 fiscal years (FY24, FY25, FY26) Revenue (Rs Cr) and PAT / Net Profit (Rs Cr).\n"
-        "5. Objects of the issue, promoter/leadership updates, pending litigation/tax notices, and market sentiment."
+        "5. Groww IPO Strengths (Pros) & Objects of the issue.\n"
+        "6. Groww IPO Risks (Cons), promoter/leadership updates, pending litigation/tax notices, and market sentiment."
     )
 
     d = call_paid_json(
-        "Extract structured numbers and concise 1-sentence notes from this IPO brief. "
+        "Extract structured numbers and concise summaries from this IPO brief. "
+        "In 'briefBusiness', combine Key Strengths (Pros) + Use of Funds. "
+        "In 'briefGovernance', combine Key Risks (Cons) + Litigation/Promoter watch. "
         "Use 0 if a numeric figure is missing.\n\nBRIEF:\n" + brief,
         EXTRACT_SCHEMA,
     )
+
+    # Data quality gate: prevent 'Not Available' or Rs 0 ghost cards from appearing on the UI
+    cname = (d.get("name") or "").strip().lower()
+    if (
+        not cname
+        or any(bad in cname for bad in ("not available", "unknown", "none", "n/a", "tba"))
+        or (d.get("upperPrice") or 0) <= 0
+        or (d.get("issueSizeCr") or 0) <= 0
+    ):
+        raise ValueError(f"Skipped incomplete/unannounced IPO entry: {d.get('name')} (price={d.get('upperPrice')}, size={d.get('issueSizeCr')})")
+
     s = score_with_decision2_or_fallback(brief)
 
     lit_yes = s["litYesProb"]
@@ -313,10 +332,10 @@ def main():
             results.append(process_ipo(name))
             time.sleep(1.5)
         except Exception as e:
-            log(f"Error on {name}: {e}")
+            log(f"Skipped {name}: {e}")
 
     if not results:
-        raise RuntimeError("No IPOs processed; keeping existing data/ipos.json untouched.")
+        raise RuntimeError("No valid IPOs processed; keeping existing data/ipos.json untouched.")
 
     os.makedirs("data", exist_ok=True)
     with open("data/ipos.json", "w", encoding="utf-8") as f:
@@ -326,7 +345,7 @@ def main():
             indent=2,
             ensure_ascii=False,
         )
-    log(f"Successfully updated {len(results)} IPOs via All-Paid Gemini 4 + Decision 2!")
+    log(f"Successfully updated {len(results)} valid IPOs!")
 
 if __name__ == "__main__":
     main()
