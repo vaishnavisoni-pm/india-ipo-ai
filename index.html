@@ -51,7 +51,7 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span id="lastUpdatedLabel">Auto-Sync Every 2 Days</span>
           </div>
-          <div class="text-[10px] text-slate-500">Gemini Search + Decision 2</div>
+          <div class="text-[10px] text-slate-500">Gemini 4 + Decision 2 + EconML</div>
         </div>
       </div>
     </div>
@@ -106,31 +106,31 @@
         <div id="ipoList" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- Causal ML Explainer Card -->
+      <!-- Causal ML Explainer Card (Auto-updates from data/causal_weights.json) -->
       <div class="card p-4 border-purple-500/20">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">What Drives Listing Gains?</h3>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Causal ML</span>
+          <span id="causalSampleBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Causal ML</span>
         </div>
         <p class="text-xs text-slate-400 mb-3 leading-relaxed">
-          Unlike regular hype scores, our Causal ML engine separates <strong class="text-slate-200">true company drivers</strong> from overall stock-market bull/bear noise:
+          Our <strong class="text-slate-200">EconML LinearDML</strong> model separates true company drivers from bull/bear market noise:
         </p>
         <div class="space-y-2 text-xs">
           <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
             <span class="text-slate-300">Every +10% Fresh Growth Cash</span>
-            <span class="text-emerald-400 font-mono font-semibold">+2.1% gain</span>
+            <span id="ateFreshLabel" class="text-emerald-400 font-mono font-semibold">+2.1% gain</span>
           </div>
           <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
             <span class="text-slate-300">Every +25% 3-Yr Sales Growth</span>
-            <span class="text-emerald-400 font-mono font-semibold">+4.6% gain</span>
+            <span id="ateGrowthLabel" class="text-emerald-400 font-mono font-semibold">+4.5% gain</span>
           </div>
           <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
             <span class="text-slate-300">Major Legal / Tax Dispute</span>
-            <span class="text-rose-400 font-mono font-semibold">-6.8% drag</span>
+            <span id="ateLitLabel" class="text-rose-400 font-mono font-semibold">-6.8% drag</span>
           </div>
           <div class="flex justify-between items-center py-1">
             <span class="text-slate-300">Overpriced P/E (+20x vs Peers)</span>
-            <span class="text-amber-400 font-mono font-semibold">-3.4% drag</span>
+            <span id="atePeLabel" class="text-amber-400 font-mono font-semibold">-3.4% drag</span>
           </div>
         </div>
       </div>
@@ -508,18 +508,68 @@
     let financialChartInstance = null;
     let issueMixChartInstance = null;
 
+    let CAUSAL_WEIGHTS = {
+      sampleSize: 0,
+      intercept: -6.3,
+      coefFreshPct: 0.21,
+      coefRevCagr: 0.18,
+      coefLitigation: -6.8,
+      coefExcessPe: -0.17,
+      coefGmpSignal: 0.55,
+      residualStd: 6.4
+    };
+
+    function formatDriver(val, unitWord) {
+      const sign = val >= 0 ? "+" : "";
+      return `${sign}${val.toFixed(1)}% ${val >= 0 ? "gain" : unitWord}`;
+    }
+
+    function updateCausalDriversCard() {
+      const w = CAUSAL_WEIGHTS;
+      if (w.sampleSize > 0) {
+        document.getElementById("causalSampleBadge").textContent = `EconML (n=${w.sampleSize})`;
+      }
+      const f10 = w.coefFreshPct * 10;
+      const g25 = w.coefRevCagr * 25;
+      const lit = w.coefLitigation;
+      const pe20 = w.coefExcessPe * 20;
+
+      const fEl = document.getElementById("ateFreshLabel");
+      fEl.textContent = formatDriver(f10, "drag");
+      fEl.className = `font-mono font-semibold ${f10 >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+
+      const gEl = document.getElementById("ateGrowthLabel");
+      gEl.textContent = formatDriver(g25, "drag");
+      gEl.className = `font-mono font-semibold ${g25 >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+
+      const lEl = document.getElementById("ateLitLabel");
+      lEl.textContent = formatDriver(lit, "drag");
+      lEl.className = `font-mono font-semibold ${lit >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+
+      const pEl = document.getElementById("atePeLabel");
+      pEl.textContent = formatDriver(pe20, "drag");
+      pEl.className = `font-mono font-semibold ${pe20 >= 0 ? "text-emerald-400" : "text-amber-400"}`;
+    }
+
     function computeCausalPrediction(ipo, freshOverride = null, peAdjustPct = 0) {
+      const w = CAUSAL_WEIGHTS;
       const freshPct = freshOverride !== null ? freshOverride : (ipo.freshCr / Math.max(ipo.issueSizeCr, 1)) * 100;
       const rev0 = Math.max(ipo.financials.revenue[0], 1);
       const rev2 = Math.max(ipo.financials.revenue[2], 1);
-      const revCagr = (Math.pow(rev2 / rev0, 0.5) - 1) * 100;
+      const revCagr = Math.min((Math.pow(rev2 / rev0, 0.5) - 1) * 100, 100);
       const litProb = ipo.decision2.litigationRisk.yesProb / 100;
       const effectivePe = (ipo.peRatio || 35) * (1 + peAdjustPct / 100);
       const excessPe = effectivePe - (ipo.peerPe || 30);
       const gmpPct = (ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100;
 
-      const expectedGain = 4.2 + 0.21 * (freshPct - 50) + 0.18 * Math.min(revCagr, 100) - 6.8 * litProb - 0.17 * excessPe + 0.55 * gmpPct;
-      const stdErr = 6.4;
+      const expectedGain = w.intercept
+        + w.coefFreshPct * freshPct
+        + w.coefRevCagr * revCagr
+        + w.coefLitigation * litProb
+        + w.coefExcessPe * excessPe
+        + w.coefGmpSignal * gmpPct;
+
+      const stdErr = w.residualStd || 6.4;
       return { mean: expectedGain, low: expectedGain - 1.28 * stdErr, high: expectedGain + 1.28 * stdErr };
     }
 
@@ -758,6 +808,14 @@
 
     async function initApp() {
       try {
+        const cwRes = await fetch("./data/causal_weights.json?t=" + Date.now());
+        if (cwRes.ok) {
+          CAUSAL_WEIGHTS = await cwRes.json();
+        }
+      } catch (e) {}
+      updateCausalDriversCard();
+
+      try {
         const res = await fetch("./data/ipos.json?t=" + Date.now());
         if (res.ok) {
           const payload = await res.json();
@@ -769,7 +827,7 @@
             }
           }
         }
-      } catch (e) { /* Uses built-in snapshot if data/ipos.json is not present yet */ }
+      } catch (e) {}
       selectIpo(IPO_DATA[0].id);
     }
 
