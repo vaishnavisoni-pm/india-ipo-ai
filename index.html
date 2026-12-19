@@ -89,8 +89,9 @@
   <!-- VIEW 2: COMPANY DEEP-DIVE WORKSPACE -->
   <main id="detailWorkspace" class="max-w-7xl mx-auto w-full px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
 
-    <!-- Left Sidebar: IPO List -->
+    <!-- Left Sidebar -->
     <aside class="lg:col-span-4 space-y-4">
+      <!-- 1. IPO Queue -->
       <div class="card p-4">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Mainboard IPO Queue</h2>
@@ -103,10 +104,30 @@
           <button id="filterUPCOMING" onclick="filterIpos('UPCOMING')" class="text-xs py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition">Upcoming</button>
         </div>
 
-        <div id="ipoList" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+        <div id="ipoList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- Causal ML Explainer Card (Auto-updates from data/causal_weights.json) -->
+      <!-- 2. NEW: Pros & Cons Summary Card (Groww / RHP) -->
+      <div class="card p-4 border-emerald-500/20">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Pros & Cons Snapshot</h3>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Groww / RHP</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-emerald-950/25 border border-emerald-500/20 rounded-lg p-3">
+            <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wide mb-1.5">Strengths (Pros)</div>
+            <ul id="growwProsList" class="space-y-1.5 text-slate-300 leading-relaxed"></ul>
+          </div>
+
+          <div class="bg-rose-950/25 border border-rose-500/20 rounded-lg p-3">
+            <div class="text-[11px] font-bold text-rose-400 uppercase tracking-wide mb-1.5">Key Risks (Cons)</div>
+            <ul id="growwConsList" class="space-y-1.5 text-slate-300 leading-relaxed"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Causal ML Explainer Card -->
       <div class="card p-4 border-purple-500/20">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">What Drives Listing Gains?</h3>
@@ -349,6 +370,16 @@
         peRatio: 40.2,
         peerPe: 24.5,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [223.19, 472.50, 615.51], pat: [90.06, 146.79, 200.92] },
+        pros: [
+          "~36% global MPCVD diamond machine volume share with vertical integration",
+          "66.1% 2-yr revenue CAGR and strong 42.9% operating margins",
+          "84% Fresh Issue funds growth capex & ₹75 Cr debt repayment"
+        ],
+        cons: [
+          "59.4% revenue concentration in top 10 clients; 10% US tariff risk",
+          "Pending CGST audit notice & promoter tax demand (₹9.49 Cr)",
+          "Pre-RHP Dubai court disclosure objection from Muegge GmbH"
+        ],
         brief: {
           business: "Vertically integrated lab-grown diamond & MPCVD machine maker (~36% global machine share). ₹925 Cr fresh cash funds expansion & ₹75 Cr debt repayment.",
           governance: "Promoter tax demand reduced to ₹9.49 Cr; active CGST audit notice and a pre-RHP Dubai court disclosure objection from Muegge GmbH.",
@@ -377,6 +408,16 @@
         peRatio: 45.8,
         peerPe: 52.0,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [2961.94, 3438.26, 3891.96], pat: [321.03, 437.94, 534.51] },
+        pros: [
+          "India's #2 brewer (Tuborg, Carlsberg) across 7 owned breweries",
+          "Virtually debt-free balance sheet with 61.7% RoCE",
+          "Consistent net profit expansion (₹321 Cr to ₹535 Cr)"
+        ],
+        cons: [
+          "100% Offer for Sale (OFS) — zero fresh cash goes to the company",
+          "Heavy ~70% revenue dependence on single brand (Tuborg Strong)",
+          "Highly regulated state excise duties & legacy CCI cartel history"
+        ],
         brief: {
           business: "India's #2 brewer (Tuborg, Carlsberg, 1664 Blanc) with 7 breweries. Debt-free with 61.7% RoCE. 100% OFS (parent company cashing out).",
           governance: "Strong MNC oversight from Carlsberg A/S. Legacy CCI cartel penalty (₹111.4 Cr paid); Oct 2026 NCLT plea vs Accord Distillers dismissed.",
@@ -405,6 +446,16 @@
         peRatio: 106.5,
         peerPe: 99.2,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [39.50, 103.88, 254.59], pat: [-6.26, 30.86, 87.90] },
+        pros: [
+          "6.4x revenue surge (FY24–26) with ₹890 Cr defence order book",
+          "Strong 47.5% EBITDA margin & clean zero-litigation RHP profile",
+          "₹1,200 Cr fresh issue funds Nellore autonomous shipyard & R&D"
+        ],
+        cons: [
+          "96.8% revenue concentrated in Government of India contracts",
+          "Rich valuation (~106.5x annualized P/E) leaves little margin of safety",
+          "65% OFS reduces promoter stake from 62.3% to 36.2%"
+        ],
         brief: {
           business: "Autonomous naval/aerial defence platforms with ₹890 Cr order book. ₹1,200 Cr fresh issue funds Nellore autonomous shipyard & R&D.",
           governance: "Zero pending criminal, SEBI, statutory, or tax litigation disclosed in the RHP. Promoter stake falls from 62.3% to 36.2% post-IPO.",
@@ -433,6 +484,16 @@
         peRatio: 24.1,
         peerPe: 28.0,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [239.80, 362.55, 407.29], pat: [25.59, 51.92, 58.22] },
+        pros: [
+          "100% Fresh Issue — every rupee funds Vapi Facility 4 & debt payoff",
+          "Reasonable ~24.1x P/E compared to chemical sector peers (~28x)",
+          "30+ year track record with 168 commercialized specialty products"
+        ],
+        cons: [
+          "88% of Facility 4 machinery still at quote stage without firm orders",
+          "Muted pre-open grey market demand (₹0 GMP)",
+          "Moderation in FY26 sales growth rate (12.3% vs 51% in FY25)"
+        ],
         brief: {
           business: "100% Fresh Issue (₹400 Cr) to build new Facility 4 in Vapi (₹272.5 Cr) and repay ₹65 Cr debt. Zero promoter selling.",
           governance: "Operating since 1992 with 168 products. Note: 88% of new plant equipment orders are still at quotation stage.",
@@ -461,6 +522,16 @@
         peRatio: 22.5,
         peerPe: 24.0,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [172.08, 183.29, 255.81], pat: [11.30, 15.10, 25.08] },
+        pros: [
+          "91% Fresh Issue deploys ₹80 Cr into working capital & execution",
+          "PAT margin expanded from 6.5% (FY24) to 9.8% (FY26)",
+          "30-year EPC operating track record in Gujarat infrastructure"
+        ],
+        cons: [
+          "Unresolved Gujarat contractor-registration legal dispute",
+          "Working-capital intensive PSU tender business model",
+          "Flat pre-listing grey market interest (₹0–₹1 GMP)"
+        ],
         brief: {
           business: "Ahmedabad-based construction & EPC firm (est. 1995). 91% fresh cash goes toward working capital (₹80 Cr) and equipment.",
           governance: "High 95% promoter stake pre-IPO, but an unresolved Gujarat contractor-registration legal dispute poses state tender risk.",
@@ -489,6 +560,16 @@
         peRatio: 52.0,
         peerPe: 29.0,
         financials: { years: ["FY24", "FY25", "FY26"], revenue: [243.90, 325.80, 117.60], pat: [26.20, 51.90, 15.70] },
+        pros: [
+          "15,000 TEU domestic container manufacturing capacity at Bhavnagar",
+          "Strong Day-1 QIB institutional subscription (10.71x)",
+          "₹100.7 Cr fresh cash helps pare debt and support working capital"
+        ],
+        cons: [
+          "FY26 revenue fell 64% and PAT dropped 70% on Chinese competition",
+          "Factory capacity utilization slumped from 49.3% to 20.7%",
+          "67% OFS by 8 promoter family members at steep ~52x P/E"
+        ],
         brief: {
           business: "Bhavnagar container maker hit by Chinese competition; factory utilization fell from 49% to 21% in FY26.",
           governance: "8 promoter family members selling ₹206 Cr via OFS (67% of the IPO); ₹100.7 Cr fresh cash for working capital & debt.",
@@ -678,6 +759,16 @@
       sb.className = `text-xs font-bold px-2.5 py-0.5 rounded-full border ${
         ipo.status === "OPEN" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30"
       }`;
+
+      // Pros & Cons Card (Groww / RHP)
+      const pros = ipo.pros?.length ? ipo.pros : [ipo.brief?.business || "See business summary for key strengths."];
+      const cons = ipo.cons?.length ? ipo.cons : [ipo.brief?.governance || "See governance watch for key risk factors."];
+      document.getElementById("growwProsList").innerHTML = pros.map(p =>
+        `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold shrink-0">✓</span><span>${p}</span></li>`
+      ).join("");
+      document.getElementById("growwConsList").innerHTML = cons.map(c =>
+        `<li class="flex items-start gap-2"><span class="text-rose-400 font-bold shrink-0">!</span><span>${c}</span></li>`
+      ).join("");
 
       const gmpPct = ((ipo.gmpRs / Math.max(ipo.upperPrice, 1)) * 100).toFixed(1);
       const estPrice = ipo.upperPrice + ipo.gmpRs;
