@@ -14,12 +14,16 @@ SEARCH_MODELS = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
 EXTRACT_MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
 
 BATCH_QUERIES = [
-    "major Indian Mainboard IPOs listed between Jan 2024 and June 2024 (e.g. Jyoti CNC, Bharti Hexacom, Go Digit, Aadhar Housing, TBO Tek, Awfis, Ixigo)",
-    "major Indian Mainboard IPOs listed between July 2024 and Dec 2024 (e.g. Ola Electric, FirstCry, Bajaj Housing Finance, Hyundai India, Swiggy, NTPC Green, Waaree Energies, Premier Energies)",
-    "major Indian Mainboard IPOs listed between Jan 2025 and June 2025 on NSE/BSE",
-    "major Indian Mainboard IPOs listed between July 2025 and Dec 2025 on NSE/BSE (e.g. NSDL, Vikram Solar, Orkla India, Canara HSBC Life)",
-    "major Indian Mainboard IPOs listed between Jan 2026 and June 2026 on NSE/BSE",
-    "major Indian Mainboard IPOs listed between July 2026 and Dec 2026 on NSE/BSE (e.g. SBI Funds, Manipal Health, Jio Platforms, Crystal Crop, Mahanadi Coalfields)",
+    "2024 Indian Mainboard IPOs: Jyoti CNC Automation, Bharti Hexacom, Go Digit General Insurance, Aadhar Housing Finance",
+    "2024 Indian Mainboard IPOs: TBO Tek, Awfis Space Solutions, Ixigo (Le Travenues), Premier Energies",
+    "2024 Indian Mainboard IPOs: Bajaj Housing Finance, Waaree Energies, Hyundai Motor India, Swiggy",
+    "2024-2025 Indian Mainboard IPOs: NTPC Green Energy, FirstCry (Brainbees), Ola Electric, Ather Energy",
+    "2025 Indian Mainboard IPOs: HDB Financial Services, NSDL, JSW Cement, Anthem Biosciences",
+    "2025 Indian Mainboard IPOs: Urban Company, Vikram Solar, Belrise Industries, Aditya Infotech",
+    "2025 Indian Mainboard IPOs: Bluestone Jewellery, Oswal Pumps, Travel Food Services, Aegis Vopak Terminals",
+    "2025 Indian Mainboard IPOs: Meesho, ICICI Prudential AMC, Corona Remedies, Wakefit Innovations",
+    "2025 Indian Mainboard IPOs: Nephrocare Health Services, Park Medi World, KSH International, Aequs",
+    "2026 Indian Mainboard IPOs: Bharat Coking Coal, Tempsens Instruments, ESDS Software Solution, Crystal Crop Protection, Mahanadi Coalfields",
 ]
 
 HISTORICAL_SCHEMA = {
@@ -49,7 +53,7 @@ HISTORICAL_SCHEMA = {
 def log(msg: str):
     print(msg, flush=True)
 
-def post_gemini(models: list[str], payload: dict, timeout: int = 45) -> dict:
+def post_gemini(models: list[str], payload: dict, timeout: int = 60) -> dict:
     last_err = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={PAID_KEY}"
@@ -66,30 +70,38 @@ def post_gemini(models: list[str], payload: dict, timeout: int = 45) -> dict:
     raise RuntimeError(f"Failed: {last_err}")
 
 def fetch_batch(topic: str) -> list[dict]:
-    log(f"Fetching historical batch: {topic[:55]}...")
+    log(f"Fetching batch: {topic[:62]}...")
     search_payload = {
         "contents": [{"parts": [{"text": (
-            f"Find 10 real {topic}. Use Chittorgarh, Moneycontrol, Mint, NSE/BSE, and InvestorGain. "
-            "For each IPO provide exact/best-verified numbers:\n"
-            "- Company name, listing year (2024/2025/2026), total issue size (Rs Cr)\n"
+            f"Look up these {topic} on Chittorgarh, Groww, INDmoney, Trendlyne, Mint, InvestorGain, and Moneycontrol. "
+            "For EVERY company listed, return its details (use best available estimate or 0 if a minor metric isn't published, NEVER skip a company):\n"
+            "- Company name, listing year (2024, 2025, or 2026), total issue size (Rs Cr)\n"
             "- Fresh issue % of total IPO (0 to 100)\n"
-            "- Approximate 3-yr pre-IPO revenue CAGR (%)\n"
-            "- Material litigation/regulatory flag in RHP (1 if notable dispute, 0 if clean)\n"
-            "- Valuation P/E minus industry peer P/E (e.g. +15 or -5)\n"
+            "- Pre-IPO 3-year revenue CAGR % (approx %)\n"
+            "- Material litigation flag (1 if notable legal/tax issue in RHP, else 0)\n"
+            "- P/E minus peer P/E (e.g. +15 or -5; 0 if loss-making/N/A)\n"
             "- QIB subscription multiple (e.g. 42.5)\n"
-            "- Pre-listing GMP % and actual NSE/BSE listing day gain % (listing close vs issue price)."
+            "- Indicative pre-listing GMP % and actual NSE/BSE listing day gain %."
         )}]}],
         "tools": [{"google_search": {}}],
-        "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}, "maxOutputTokens": 1500},
+        "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}, "maxOutputTokens": 5000},
     }
-    s_data = post_gemini(SEARCH_MODELS, search_payload, timeout=45)
+    s_data = post_gemini(SEARCH_MODELS, search_payload, timeout=60)
     raw_text = "".join(p.get("text", "") for p in s_data["candidates"][0]["content"]["parts"])
 
     ext_payload = {
-        "contents": [{"parts": [{"text": f"Convert these historical IPO records into a clean JSON array. Use 0 only if truly unknown:\n\n{raw_text}"}]}],
-        "generationConfig": {"responseMimeType": "application/json", "responseSchema": HISTORICAL_SCHEMA},
+        "contents": [{"parts": [{"text": (
+            "Convert ALL companies mentioned in this text into a JSON array. "
+            "Include every company; put 0 for any missing numeric field instead of omitting the company:\n\n"
+            f"{raw_text}"
+        )}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": HISTORICAL_SCHEMA,
+            "maxOutputTokens": 5000,
+        },
     }
-    e_data = post_gemini(EXTRACT_MODELS, ext_payload, timeout=45)
+    e_data = post_gemini(EXTRACT_MODELS, ext_payload, timeout=60)
     return json.loads("".join(p.get("text", "") for p in e_data["candidates"][0]["content"]["parts"]))
 
 def main():
@@ -99,15 +111,26 @@ def main():
             rows = fetch_batch(q)
             log(f"  -> Collected {len(rows)} IPOs")
             all_rows.extend(rows)
-            time.sleep(1.5)
+            time.sleep(1.0)
         except Exception as e:
             log(f"  -> Batch warning: {e}")
 
     df = pd.DataFrame(all_rows)
-    df["clean_key"] = df["company_name"].str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
+    if df.empty:
+        raise RuntimeError("No historical rows collected.")
+
+    df = df.dropna(subset=["company_name"])
+    df["clean_key"] = df["company_name"].astype(str).str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
     df = df.drop_duplicates(subset=["clean_key"]).drop(columns=["clean_key"])
 
-    # Clean numeric bounds against search outliers
+    num_cols = [
+        "listing_year", "issue_size_cr", "fresh_issue_pct", "rev_cagr_3y",
+        "litigation_flag", "excess_pe_vs_peers", "qib_sub_x",
+        "gmp_pct_prelisting", "listing_day_gain_pct"
+    ]
+    for col in num_cols:
+        df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
+
     df["fresh_issue_pct"] = df["fresh_issue_pct"].clip(0, 100)
     df["rev_cagr_3y"] = df["rev_cagr_3y"].clip(-30, 150)
     df["litigation_flag"] = (df["litigation_flag"] >= 0.5).astype(float)
@@ -125,9 +148,6 @@ def main():
     df.to_csv("data/historical_ipos.csv", index=False)
     log(f"Saved {len(df)} unique historical IPOs to data/historical_ipos.csv")
 
-    # Train Microsoft EconML LinearDML
-    # Treatments T: [fresh_issue_pct, rev_cagr_3y, litigation_flag, excess_pe_vs_peers]
-    # Confounders W: [log_issue_size, qib_sub_x, gmp_pct_prelisting, is_2026]
     T = df[["fresh_issue_pct", "rev_cagr_3y", "litigation_flag", "excess_pe_vs_peers"]].values
     W = df[["log_issue_size", "qib_sub_x", "gmp_pct_prelisting", "is_2026"]].values
     Y = df["listing_day_gain_pct"].values
@@ -142,7 +162,6 @@ def main():
     dml.fit(Y, T, W=W)
 
     ate = dml.coef_.flatten()
-    # Fit residual GMP adjustment weight on (Y - T @ ate) for baseline prediction calibration
     residual = Y - (T @ ate)
     gmp_reg = Ridge(alpha=5.0).fit(df[["gmp_pct_prelisting"]].values, residual)
     base_intercept = float(gmp_reg.intercept_)
@@ -154,11 +173,11 @@ def main():
         "sampleSize": int(len(df)),
         "model": "EconML LinearDML (GradientBoosting + RandomForest)",
         "intercept": round(base_intercept, 4),
-        "coefFreshPct": round(float(ate[0]), 4),       # per +1% Fresh Issue
-        "coefRevCagr": round(float(ate[1]), 4),        # per +1% 3Y Revenue CAGR
-        "coefLitigation": round(float(ate[2]), 4),     # flag 0->1
-        "coefExcessPe": round(float(ate[3]), 4),       # per +1x P/E above peers
-        "coefGmpSignal": round(gmp_weight, 4),       # attenuated GMP control weight
+        "coefFreshPct": round(float(ate[0]), 4),
+        "coefRevCagr": round(float(ate[1]), 4),
+        "coefLitigation": round(float(ate[2]), 4),
+        "coefExcessPe": round(float(ate[3]), 4),
+        "coefGmpSignal": round(gmp_weight, 4),
         "residualStd": round(max(resid_std, 4.0), 2),
     }
 
