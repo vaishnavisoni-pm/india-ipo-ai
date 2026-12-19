@@ -1,21 +1,21 @@
 {
-  "lastUpdatedUtc": "2026-12-19T08:49:11.301516+00:00",
+  "lastUpdatedUtc": "2026-12-19T14:22:31.170171+00:00",
   "ipos": [
     {
-      "id": "carlsberg-india-limited",
-      "name": "Carlsberg India Limited",
+      "id": "anjali-labtech-limited",
+      "name": "Anjali LabTech Limited",
       "status": "OPEN",
-      "dates": "December 17, 2026 – December 21, 2026",
-      "sector": "Alcoholic Beverages",
-      "priceBand": "₹404 – ₹425",
-      "upperPrice": 425,
-      "lotSize": 35,
-      "issueSizeCr": 3672.8,
-      "freshCr": 0,
-      "ofsCr": 3672.8,
-      "gmpRs": 103,
-      "peRatio": 45.8,
-      "peerPe": 87.13,
+      "dates": "December 18, 2026 - December 22, 2026",
+      "sector": "Lab-Grown Diamonds (LGD)",
+      "priceBand": "₹512 - ₹539",
+      "upperPrice": 539,
+      "lotSize": 27,
+      "issueSizeCr": 1100,
+      "freshCr": 925,
+      "ofsCr": 175,
+      "gmpRs": 300,
+      "peRatio": 40.22,
+      "peerPe": 24.49,
       "financials": {
         "years": [
           "FY24",
@@ -23,41 +23,110 @@
           "FY26"
         ],
         "revenue": [
-          7850.4,
-          8420.1,
-          9100.5
+          223.19,
+          472.5,
+          615.51
         ],
         "pat": [
-          320.5,
-          410.2,
-          534.6
+          90.06,
+          146.79,
+          200.92
         ]
       },
       "brief": {
-        "business": "Carlsberg India operates as a prominent alcoholic beverages player, manufacturing and distributing popular beer brands nationwide.",
-        "governance": "The issue is entirely an offer for sale by the promoter South Asian Breweries with no structural red flags reported.",
-        "sentiment": "Market sentiment is positive with a robust grey market premium signaling healthy double-digit listing gains."
+        "business": "Market Leadership in MPCVD Machines with 41% domestic and 36% global volume market share. Full vertical integration including machine manufacturing, captive rough LGD growing, and jewelry. Use of funds includes capital expenditure and working capital requirements.",
+        "governance": "Potential risks include high competition in the lab-grown diamond sector, customer concentration, and execution risks in scaling manufacturing operations.",
+        "sentiment": "Strong grey market sentiment with GMP around 300 rupees representing over 55% premium."
+      },
+      "decision2": {
+        "revenueQuality": {
+          "label": "Strong",
+          "probs": {
+            "Strong": 89,
+            "Moderate": 10,
+            "Weak": 1
+          },
+          "note": "Strong revenue growth trajectory over the past three fiscal years."
+        },
+        "governance": {
+          "score": 3.3,
+          "confidence": 64,
+          "note": "Promoter holding to dilute post issue."
+        },
+        "litigationRisk": {
+          "label": "Moderate (Yes)",
+          "yesProb": 42,
+          "noProb": 58,
+          "note": "No material litigation mentioned in summary."
+        },
+        "listingBand": {
+          "topBand": "Strong 25%+",
+          "probs": {
+            "Negative": 4,
+            "Flat 0-10%": 7,
+            "Moderate 10-25%": 15,
+            "Strong 25%+": 74
+          }
+        }
+      }
+    },
+    {
+      "id": "carlsberg-india-limited",
+      "name": "Carlsberg India Limited",
+      "status": "OPEN",
+      "dates": "Dec 17, 2026 - Dec 21, 2026",
+      "sector": "Alcoholic Beverages / Breweries & Distilleries",
+      "priceBand": "₹404 to ₹425",
+      "upperPrice": 425,
+      "lotSize": 35,
+      "issueSizeCr": 3672.8,
+      "freshCr": 0,
+      "ofsCr": 3672.8,
+      "gmpRs": 90,
+      "peRatio": 45.8,
+      "peerPe": 83.31,
+      "financials": {
+        "years": [
+          "FY24",
+          "FY25",
+          "FY26"
+        ],
+        "revenue": [
+          7942.49,
+          8906.5,
+          8708.79
+        ],
+        "pat": [
+          0,
+          0,
+          0
+        ]
+      },
+      "brief": {
+        "business": "Pros: Strong market presence in the alcobev sector with iconic brands, expanding margins and robust operating cash flows. Use of Funds: 100% OFS, meaning no proceeds will flow to the company as the entire issue size goes to the selling promoter South Asian Breweries Pte. Ltd.",
+        "governance": "Cons: 100% OFS implies no fresh capital injection for direct business expansion. Regulatory and tax risks typical of the highly regulated alcoholic beverages sector in India. Litigation/Promoter watch: Promoter South Asian Breweries is executing a complete exit/partial divestment via OFS.",
+        "sentiment": "Moderate to positive sentiment with Day 2 subscription at 2.32x and grey market premium around ₹90-₹100."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Moderate",
           "probs": {
-            "Strong": 36,
-            "Moderate": 43,
-            "Weak": 20
+            "Strong": 38,
+            "Moderate": 53,
+            "Weak": 10
           },
-          "note": "Revenues have demonstrated steady top-line expansion across the financial years despite heavy regulatory controls."
+          "note": "Gross revenue grew from ₹7,942.49 Cr in FY24 to ₹8,708.79 Cr in FY26."
         },
         "governance": {
-          "score": 3.3,
-          "confidence": 64,
-          "note": "Corporate governance appears standard with promoter stake dilution executed via 100 percent OFS."
+          "score": 3.1,
+          "confidence": 66,
+          "note": "100% OFS structure by promoter South Asian Breweries Pte. Ltd."
         },
         "litigationRisk": {
           "label": "Elevated (Yes)",
-          "yesProb": 58,
-          "noProb": 42,
-          "note": "No material litigations have been highlighted in the available IPO brief documents."
+          "yesProb": 68,
+          "noProb": 32,
+          "note": "No major litigation highlighted, standard regulatory compliance for alcobev sector."
         },
         "listingBand": {
           "topBand": "Moderate 10-25%",
@@ -71,20 +140,20 @@
       }
     },
     {
-      "id": "anjali-labtech-limited",
-      "name": "Anjali LabTech Limited",
+      "id": "appl-containers-limited",
+      "name": "APPL Containers Limited",
       "status": "OPEN",
-      "dates": "December 18, 2026 – December 22, 2026",
-      "sector": "Gems, Jewellery & Watches / Lab-Grown Diamonds (LGD) & MPCVD Machinery",
-      "priceBand": "₹512 – ₹539",
-      "upperPrice": 539,
-      "lotSize": 27,
-      "issueSizeCr": 1100.0,
-      "freshCr": 925.0,
-      "ofsCr": 175.0,
-      "gmpRs": 303,
-      "peRatio": 40.25,
-      "peerPe": 24.49,
+      "dates": "December 17, 2026 – December 21, 2026",
+      "sector": "Industrial Products / Container Manufacturing & Leasing",
+      "priceBand": "₹774 to ₹819",
+      "upperPrice": 819,
+      "lotSize": 18,
+      "issueSizeCr": 306.72,
+      "freshCr": 100.74,
+      "ofsCr": 205.98,
+      "gmpRs": 26,
+      "peRatio": 77.84,
+      "peerPe": 44.79,
       "financials": {
         "years": [
           "FY24",
@@ -92,64 +161,133 @@
           "FY26"
         ],
         "revenue": [
-          223.2,
-          472.5,
-          615.51
+          243.94,
+          325.82,
+          117.56
         ],
         "pat": [
-          90.06,
-          146.79,
-          200.92
+          26.19,
+          51.92,
+          15.74
         ]
       },
       "brief": {
-        "business": "Anjali LabTech operates in the Gems, Jewellery & Watches sector focusing on Lab-Grown Diamonds and MPCVD Machinery.",
-        "governance": "Governance is managed by promoter group members including Shilpaben Rajanibhai Radadiya, Madhubhai Samajubhai Raddiya, and Nehalben Sandipkumar Radadiya.",
-        "sentiment": "Market sentiment is positive with a strong GMP of ₹303 and robust initial subscription levels."
+        "business": "Strengths: Experienced Promoters & Management with deep domain expertise in fabrication and manufacturing; Strategic Manufacturing Facility. Use of Funds: Working capital requirements and general corporate purposes.",
+        "governance": "Key Risks: High valuation at premium compared to industry peers, cyclical nature of container manufacturing, and significant promoter holding dilution through OFS.",
+        "sentiment": "Moderate to positive sentiment with 3.73x overall subscription on Day 2 and a modest GMP of ₹26."
       },
       "decision2": {
         "revenueQuality": {
-          "label": "Strong",
+          "label": "Weak",
           "probs": {
-            "Strong": 93,
+            "Strong": 2,
             "Moderate": 5,
-            "Weak": 2
+            "Weak": 94
           },
-          "note": "Financials show consistent and strong growth in both revenue and PAT from FY24 to FY26."
+          "note": "Financials show significant growth in FY25 followed by normalization in FY26."
         },
         "governance": {
-          "score": 3.3,
-          "confidence": 60,
-          "note": "Promoter group members are offering shares through the OFS route."
+          "score": 2.9,
+          "confidence": 67,
+          "note": "Managed by 8 Viradiya family promoters with extensive experience."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 44,
-          "noProb": 56,
-          "note": "No significant litigation concerns were highlighted in the brief."
+          "yesProb": 40,
+          "noProb": 60,
+          "note": "No material litigation disclosed."
         },
         "listingBand": {
-          "topBand": "Strong 25%+",
+          "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 5,
-            "Flat 0-10%": 8,
+            "Negative": 20,
+            "Flat 0-10%": 58,
             "Moderate 10-25%": 16,
-            "Strong 25%+": 70
+            "Strong 25%+": 6
           }
         }
       }
     },
     {
-      "id": "not-available",
-      "name": "Not Available",
+      "id": "sagar-defence-engineering-limited",
+      "name": "Sagar Defence Engineering Limited",
+      "status": "UPCOMING",
+      "dates": "December 22, 2026 – December 24, 2026",
+      "sector": "Aerospace & Defence",
+      "priceBand": "₹93 – ₹98 per equity share",
+      "upperPrice": 98,
+      "lotSize": 153,
+      "issueSizeCr": 3409.5,
+      "freshCr": 1200,
+      "ofsCr": 2209.5,
+      "gmpRs": 28,
+      "peRatio": 233.33,
+      "peerPe": 100,
+      "financials": {
+        "years": [
+          "FY24",
+          "FY25",
+          "FY26"
+        ],
+        "revenue": [
+          39.5,
+          103.88,
+          254.59
+        ],
+        "pat": [
+          0,
+          0,
+          0
+        ]
+      },
+      "brief": {
+        "business": "Key Strengths: Deep-tech unmanned and autonomous systems across maritime surface, underwater, aerial, and land domains. Use of Funds: Fresh issue of Rs 1,200.00 crore.",
+        "governance": "Key Risks: High P/E ratio and OFS component representing around 65% of the total issue size.",
+        "sentiment": "Positive with indicative GMP around 25% to 28.57%."
+      },
+      "decision2": {
+        "revenueQuality": {
+          "label": "Strong",
+          "probs": {
+            "Strong": 82,
+            "Moderate": 12,
+            "Weak": 6
+          },
+          "note": "Strong revenue growth observed from FY24 to FY26."
+        },
+        "governance": {
+          "score": 3.0,
+          "confidence": 67,
+          "note": "Promoters and corporate governance need monitoring due to heavy OFS."
+        },
+        "litigationRisk": {
+          "label": "Moderate (Yes)",
+          "yesProb": 40,
+          "noProb": 60,
+          "note": "No significant litigation highlighted."
+        },
+        "listingBand": {
+          "topBand": "Strong 25%+",
+          "probs": {
+            "Negative": 5,
+            "Flat 0-10%": 15,
+            "Moderate 10-25%": 39,
+            "Strong 25%+": 41
+          }
+        }
+      }
+    },
+    {
+      "id": "supreet-chemicals-limited",
+      "name": "Supreet Chemicals Limited",
       "status": "UPCOMING",
       "dates": "Dates TBA",
-      "sector": "Mainboard IPO",
-      "priceBand": "0",
-      "upperPrice": 0,
-      "lotSize": 0,
-      "issueSizeCr": 0,
-      "freshCr": 0,
+      "sector": "Specialty Chemicals",
+      "priceBand": "₹134 – ₹142",
+      "upperPrice": 142,
+      "lotSize": 105,
+      "issueSizeCr": 400.0,
+      "freshCr": 400.0,
       "ofsCr": 0,
       "gmpRs": 0,
       "peRatio": 35,
@@ -168,180 +306,42 @@
         "pat": [
           0,
           0,
-          0
-        ]
-      },
-      "brief": {
-        "business": "",
-        "governance": "",
-        "sentiment": ""
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Moderate",
-          "probs": {
-            "Strong": 20.0,
-            "Moderate": 60.0,
-            "Weak": 20.0
-          },
-          "note": ""
-        },
-        "governance": {
-          "score": 3.0,
-          "confidence": 50.0,
-          "note": ""
-        },
-        "litigationRisk": {
-          "label": "Moderate (Yes)",
-          "yesProb": 50.0,
-          "noProb": 50.0,
-          "note": ""
-        },
-        "listingBand": {
-          "topBand": "Moderate 10-25%",
-          "probs": {
-            "Negative": 10.0,
-            "Flat 0-10%": 20.0,
-            "Moderate 10-25%": 50.0,
-            "Strong 25%+": 20.0
-          }
-        }
-      }
-    },
-    {
-      "id": "supreet-chemicals-limited",
-      "name": "Supreet Chemicals Limited",
-      "status": "UPCOMING",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Specialty Chemicals",
-      "priceBand": "₹134 – ₹142",
-      "upperPrice": 142,
-      "lotSize": 105,
-      "issueSizeCr": 400.0,
-      "freshCr": 400.0,
-      "ofsCr": 0,
-      "gmpRs": 0,
-      "peRatio": 17.19,
-      "peerPe": 36.39,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          239.76,
-          362.55,
-          407.29
-        ],
-        "pat": [
-          25.59,
-          51.92,
           58.22
         ]
       },
       "brief": {
-        "business": "Supreet Chemicals Limited is a specialty chemical intermediates manufacturer operating in the specialty chemicals sector.",
-        "governance": "Governance practices appear standard with no major red flags reported in the available brief.",
-        "sentiment": "Market sentiment is currently neutral with zero grey market premium reported ahead of opening."
+        "business": "Specialty Chemical Intermediates with 100% fresh issue of ₹400.00 crore for capital expenditure and general corporate purposes.",
+        "governance": "Pre-IPO placement completed of ₹99 crore, reducing planned fresh issue. Watch out for sector cyclicality and commodity price risks.",
+        "sentiment": ""
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 91,
-            "Moderate": 8,
-            "Weak": 1
+            "Strong": 42,
+            "Moderate": 37,
+            "Weak": 22
           },
-          "note": "Revenue has shown steady growth from FY24 through FY26, supported by strong specialty chemical demand."
+          "note": ""
         },
         "governance": {
           "score": 3.9,
-          "confidence": 66,
-          "note": "No significant governance litigation or promoter disputes were highlighted in the RHP notes."
+          "confidence": 64,
+          "note": ""
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 42,
-          "noProb": 58,
-          "note": "There are no material pending litigations threatening the core business operations disclosed in the brief."
+          "yesProb": 47,
+          "noProb": 53,
+          "note": ""
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 17,
-            "Flat 0-10%": 43,
+            "Negative": 13,
+            "Flat 0-10%": 45,
             "Moderate 10-25%": 27,
-            "Strong 25%+": 13
-          }
-        }
-      }
-    },
-    {
-      "id": "sagar-defence-engineering-limited",
-      "name": "Sagar Defence Engineering Limited",
-      "status": "UPCOMING",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Aerospace & Defence",
-      "priceBand": "₹93 to ₹98",
-      "upperPrice": 98,
-      "lotSize": 153,
-      "issueSizeCr": 3409.5,
-      "freshCr": 1200.0,
-      "ofsCr": 2209.5,
-      "gmpRs": 26.25,
-      "peRatio": 246.1,
-      "peerPe": 48.2,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          39.5,
-          103.88,
-          0
-        ],
-        "pat": [
-          -6.26,
-          0,
-          0
-        ]
-      },
-      "brief": {
-        "business": "Sagar Defence Engineering is an aerospace and defence deep-tech company specializing in unmanned and autonomous systems across multiple domains.",
-        "governance": "Governance appears structured with standard QIB, NII, and retail reservations, though promoter holding dilution through OFS is significant.",
-        "sentiment": "Market sentiment is positive with an indicative grey market premium signaling potential listing gains."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 64,
-            "Moderate": 22,
-            "Weak": 14
-          },
-          "note": "Revenue has shown strong initial scaling from FY24 to FY25."
-        },
-        "governance": {
-          "score": 3.0,
-          "confidence": 66,
-          "note": "Promoters are executing a major divestment via OFS while fresh issue proceeds fund growth."
-        },
-        "litigationRisk": {
-          "label": "Moderate (Yes)",
-          "yesProb": 39,
-          "noProb": 61,
-          "note": "No significant material litigations impacting the operations were highlighted."
-        },
-        "listingBand": {
-          "topBand": "Strong 25%+",
-          "probs": {
-            "Negative": 5,
-            "Flat 0-10%": 15,
-            "Moderate 10-25%": 38,
-            "Strong 25%+": 42
+            "Strong 25%+": 15
           }
         }
       }
@@ -351,16 +351,16 @@
       "name": "Krishna Buildspace Limited",
       "status": "UPCOMING",
       "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Construction, Contracting & Engineering",
+      "sector": "Engineering, Procurement, and Construction (EPC)",
       "priceBand": "₹129 – ₹136",
-      "upperPrice": 136.0,
-      "lotSize": 110.0,
+      "upperPrice": 136,
+      "lotSize": 110,
       "issueSizeCr": 134.64,
       "freshCr": 122.4,
       "ofsCr": 12.24,
-      "gmpRs": 0.0,
+      "gmpRs": 7,
       "peRatio": 16.5,
-      "peerPe": 11.51,
+      "peerPe": 18.17,
       "financials": {
         "years": [
           "FY24",
@@ -368,48 +368,48 @@
           "FY26"
         ],
         "revenue": [
-          172.08,
-          183.29,
+          172.1,
+          183.3,
           255.81
         ],
         "pat": [
-          11.09,
-          14.88,
-          24.48
+          11.3,
+          15.1,
+          25.08
         ]
       },
       "brief": {
-        "business": "Krishna Buildspace Limited operates in the construction, contracting, and engineering sector focusing on EPC and infrastructure development.",
-        "governance": "Promoters Mohanbhai Chanabhai Sorathiya and Jayantibhai Chanabhai Sorathia are participating in the OFS portion of the issue.",
-        "sentiment": "The GMP is currently at zero with no active grey market premium recorded yet ahead of the bidding opening."
+        "business": "Integrated in-house EPC model with end-to-end capabilities, established track record since 1995 with 85 projects completed, strong order book of ₹703.83 Crore, and high RoNW of 30.73%. Use of funds includes fresh issue proceeds for working capital and general corporate purposes.",
+        "governance": "Subject to typical construction sector risks including execution delays, raw material price volatility, and concentration of public sector projects. Monitor promoter holdings and any outstanding litigations as disclosed in the RHP.",
+        "sentiment": "Neutral to positive with an indicative GMP of ₹7 (+5.15%) ahead of the bidding opening."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 82,
-            "Moderate": 17,
+            "Strong": 84,
+            "Moderate": 16,
             "Weak": 1
           },
-          "note": "The company displays consistent revenue and PAT growth from FY24 through FY26."
+          "note": "Steady revenue growth from ₹172.10 Cr in FY24 to ₹255.81 Cr in FY26."
         },
         "governance": {
-          "score": 3.3,
+          "score": 3.4,
           "confidence": 66,
-          "note": "Corporate governance standards appear sound with active promoter involvement and clear disclosures in the RHP."
+          "note": "Check RHP for promoter pledge and contingent liabilities."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 43,
-          "noProb": 57,
-          "note": "No significant or material adverse litigation matters are reported to critically impact the IPO."
+          "yesProb": 40,
+          "noProb": 60,
+          "note": "No material adverse litigation reported affecting viability."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 21,
-            "Flat 0-10%": 46,
-            "Moderate 10-25%": 24,
+            "Negative": 13,
+            "Flat 0-10%": 52,
+            "Moderate 10-25%": 25,
             "Strong 25%+": 10
           }
         }
