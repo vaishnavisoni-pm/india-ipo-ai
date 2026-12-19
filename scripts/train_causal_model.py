@@ -161,7 +161,11 @@ def main():
     )
     dml.fit(Y, T, W=W)
 
-    ate = dml.coef_.flatten()
+    ate = np.asarray(dml.const_marginal_ate(X=None)).flatten()
+    if ate.size != T.shape[1]:
+        ate = np.asarray(dml.intercept_).flatten()
+    log(f"Learned ATE vector: {ate}")
+
     residual = Y - (T @ ate)
     gmp_reg = Ridge(alpha=5.0).fit(df[["gmp_pct_prelisting"]].values, residual)
     base_intercept = float(gmp_reg.intercept_)
