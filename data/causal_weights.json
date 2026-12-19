@@ -1,0 +1,12 @@
+{
+  "trainedAtUtc": "2026-12-19T09:13:20.020198+00:00",
+  "sampleSize": 41,
+  "model": "EconML LinearDML (GradientBoosting + RandomForest)",
+  "intercept": 5.6742,
+  "coefFreshPct": -0.1164,
+  "coefRevCagr": 0.0123,
+  "coefLitigation": -3.4555,
+  "coefExcessPe": 0.1279,
+  "coefGmpSignal": 0.85,
+  "residualStd": 8.21
+}
