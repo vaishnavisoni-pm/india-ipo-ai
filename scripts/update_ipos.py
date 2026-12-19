@@ -39,6 +39,8 @@ EXTRACT_SCHEMA = {
         "patFY24": {"type": "NUMBER"},
         "patFY25": {"type": "NUMBER"},
         "patFY26": {"type": "NUMBER"},
+        "pros": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "cons": {"type": "ARRAY", "items": {"type": "STRING"}},
         "briefBusiness": {"type": "STRING"},
         "briefGovernance": {"type": "STRING"},
         "briefSentiment": {"type": "STRING"},
@@ -49,7 +51,8 @@ EXTRACT_SCHEMA = {
     "required": [
         "name", "status", "priceBand", "upperPrice", "lotSize",
         "issueSizeCr", "freshCr", "ofsCr", "gmpRs",
-        "revFY24", "revFY25", "revFY26", "patFY24", "patFY25", "patFY26"
+        "revFY24", "revFY25", "revFY26", "patFY24", "patFY25", "patFY26",
+        "pros", "cons"
     ],
 }
 
@@ -236,19 +239,18 @@ def process_ipo(company: str) -> dict:
         "2. Price band (Rs), upper price, lot size, total issue size (Rs Cr), Fresh Issue (Rs Cr), OFS (Rs Cr).\n"
         "3. Latest indicative GMP (Rs), subscription status, P/E ratio and industry peer P/E.\n"
         "4. Last 3 fiscal years (FY24, FY25, FY26) Revenue (Rs Cr) and PAT / Net Profit (Rs Cr).\n"
-        "5. Groww IPO Strengths (Pros) & Objects of the issue.\n"
-        "6. Groww IPO Risks (Cons), promoter/leadership updates, pending litigation/tax notices, and market sentiment."
+        "5. Groww IPO Strengths (Pros) — 3 concise points & Objects of the issue.\n"
+        "6. Groww IPO Risks (Cons) — 3 concise points, promoter/leadership updates, pending litigation/tax notices, and market sentiment."
     )
 
     d = call_paid_json(
         "Extract structured numbers and concise summaries from this IPO brief. "
-        "In 'briefBusiness', combine Key Strengths (Pros) + Use of Funds. "
-        "In 'briefGovernance', combine Key Risks (Cons) + Litigation/Promoter watch. "
+        "In 'pros', give 2-3 short crisp bullet strings from Groww Strengths (Pros). "
+        "In 'cons', give 2-3 short crisp bullet strings from Groww Risks (Cons). "
         "Use 0 if a numeric figure is missing.\n\nBRIEF:\n" + brief,
         EXTRACT_SCHEMA,
     )
 
-    # Data quality gate: prevent 'Not Available' or Rs 0 ghost cards from appearing on the UI
     cname = (d.get("name") or "").strip().lower()
     if (
         not cname
@@ -256,7 +258,7 @@ def process_ipo(company: str) -> dict:
         or (d.get("upperPrice") or 0) <= 0
         or (d.get("issueSizeCr") or 0) <= 0
     ):
-        raise ValueError(f"Skipped incomplete/unannounced IPO entry: {d.get('name')} (price={d.get('upperPrice')}, size={d.get('issueSizeCr')})")
+        raise ValueError(f"Skipped incomplete/unannounced IPO entry: {d.get('name')}")
 
     s = score_with_decision2_or_fallback(brief)
 
@@ -284,6 +286,8 @@ def process_ipo(company: str) -> dict:
             "revenue": [d["revFY24"], d["revFY25"], d["revFY26"]],
             "pat": [d["patFY24"], d["patFY25"], d["patFY26"]],
         },
+        "pros": (d.get("pros") or [])[:3],
+        "cons": (d.get("cons") or [])[:3],
         "brief": {
             "business": d.get("briefBusiness", ""),
             "governance": d.get("briefGovernance", ""),
@@ -345,7 +349,7 @@ def main():
             indent=2,
             ensure_ascii=False,
         )
-    log(f"Successfully updated {len(results)} valid IPOs!")
+    log(f"Successfully updated {len(results)} valid IPOs with Groww Pros & Cons!")
 
 if __name__ == "__main__":
     main()
