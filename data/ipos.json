@@ -1,21 +1,21 @@
 {
-  "lastUpdatedUtc": "2026-12-19T14:34:47.285324+00:00",
+  "lastUpdatedUtc": "2026-12-21T09:56:24.143574+00:00",
   "ipos": [
     {
-      "id": "anjali-labtech-limited",
-      "name": "Anjali Labtech Limited",
-      "status": "OPEN",
-      "dates": "December 18, 2026 – December 22, 2026",
-      "sector": "Lab-Grown Diamonds (LGD), Precision Machinery, & Gems and Jewellery",
-      "priceBand": "₹512 – ₹539",
-      "upperPrice": 539,
-      "lotSize": 27,
-      "issueSizeCr": 1100,
-      "freshCr": 925,
-      "ofsCr": 175,
-      "gmpRs": 303,
-      "peRatio": 40.25,
-      "peerPe": 24.49,
+      "id": "krishna-buildspace-limited",
+      "name": "Krishna Buildspace Limited",
+      "status": "UPCOMING",
+      "dates": "December 22, 2026 – December 24, 2026",
+      "sector": "Construction & Infrastructure Development / EPC",
+      "priceBand": "₹129 – ₹136",
+      "upperPrice": 136,
+      "lotSize": 110,
+      "issueSizeCr": 134.64,
+      "freshCr": 122.4,
+      "ofsCr": 12.24,
+      "gmpRs": 0,
+      "peRatio": 16.45,
+      "peerPe": 23.02,
       "financials": {
         "years": [
           "FY24",
@@ -23,231 +23,77 @@
           "FY26"
         ],
         "revenue": [
-          223.19,
-          472.5,
-          615.51
+          172.08,
+          183.29,
+          255.81
         ],
         "pat": [
-          90.06,
-          146.79,
-          200.92
+          11.3,
+          15.1,
+          25.08
         ]
       },
       "pros": [
-        "First & Leading Vertically Integrated Player across the LGD value chain",
-        "Market Leadership in MPCVD Machinery with high global and domestic share",
-        "Strong Margins & Cost Efficiency with high EBITDA and PAT margins"
+        "Established track record with over 27 years of operational experience.",
+        "Strong order book visibility of ₹703.83 Crore across 29 ongoing projects.",
+        "Consistent financial growth with strong 2-year Revenue and PAT CAGRs."
       ],
-      "cons": [],
+      "cons": [
+        "Operating cash flow remained negative in FY26 despite strong accounting profits.",
+        "Working capital intensive operations subject to execution risks."
+      ],
       "brief": {
-        "business": "Anjali Labtech Limited operates in Lab-Grown Diamonds, Precision Machinery, and Gems and Jewellery.",
-        "governance": "Not specified",
-        "sentiment": "Positive with robust subscription and high GMP."
+        "business": "Krishna Buildspace Limited is an engineering, procurement, and construction (EPC) company engaged in construction and infrastructure development.",
+        "governance": "Promoted by Mohanbhai Chanabhai Sorathiya and Jayantibhai Chanabhai Sorathia with established contractor licenses.",
+        "sentiment": "Upcoming IPO with muted immediate grey market premium indications."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 96,
-            "Moderate": 3,
+            "Strong": 91,
+            "Moderate": 8,
             "Weak": 1
           },
-          "note": "Strong consistent growth in revenue and PAT."
+          "note": "Steady revenue and PAT growth demonstrated from FY24 to FY26."
         },
         "governance": {
-          "score": 3.6,
+          "score": 3.4,
           "confidence": 65,
-          "note": "Not specified"
-        },
-        "litigationRisk": {
-          "label": "Low (No)",
-          "yesProb": 34,
-          "noProb": 66,
-          "note": "Not specified"
-        },
-        "listingBand": {
-          "topBand": "Strong 25%+",
-          "probs": {
-            "Negative": 4,
-            "Flat 0-10%": 6,
-            "Moderate 10-25%": 13,
-            "Strong 25%+": 77
-          }
-        }
-      }
-    },
-    {
-      "id": "carlsberg-india-limited",
-      "name": "Carlsberg India Limited",
-      "status": "OPEN",
-      "dates": "December 17, 2026 – December 21, 2026",
-      "sector": "Alcoholic Beverages / Breweries",
-      "priceBand": "₹404 – ₹425",
-      "upperPrice": 425,
-      "lotSize": 35,
-      "issueSizeCr": 3672.8,
-      "freshCr": 0,
-      "ofsCr": 3672.8,
-      "gmpRs": 91,
-      "peRatio": 45.8,
-      "peerPe": 83.31,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          2962,
-          3438,
-          3892
-        ],
-        "pat": [
-          321.03,
-          437.94,
-          534.51
-        ]
-      },
-      "pros": [
-        "Strong global brand portfolio with iconic names like Carlsberg, Tuborg, and 1664 Blanc.",
-        "Solid market position with a 21.91% volume market share and extensive distribution network.",
-        "Superior profitability with a 20.90% EBITDA margin and a debt-free balance sheet."
-      ],
-      "cons": [
-        "100% offer for sale means no fresh capital flows into the company.",
-        "Regulatory risks and state-dependent liquor policies in India.",
-        "High competition in the Indian alcoholic beverages market."
-      ],
-      "brief": {
-        "business": "Carlsberg India is one of the leading brewing companies in India, manufacturing and selling popular beer brands across mainstream and premium categories.",
-        "governance": "The issue is a 100% offer for sale by the promoter South Asian Breweries Pte. Ltd.",
-        "sentiment": "The IPO has witnessed strong subscription from institutional and HNI investors with a positive GMP."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 52,
-            "Moderate": 47,
-            "Weak": 1
-          },
-          "note": "Steady revenue and profit growth over FY24-FY26."
-        },
-        "governance": {
-          "score": 3.3,
-          "confidence": 67,
-          "note": "Complies with regulatory norms for mainboard listing."
+          "note": "Promoter holdings include selling shareholders participating in the OFS."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 53,
-          "noProb": 47,
-          "note": "No material litigations impacting the operations adversely."
-        },
-        "listingBand": {
-          "topBand": "Moderate 10-25%",
-          "probs": {
-            "Negative": 3,
-            "Flat 0-10%": 10,
-            "Moderate 10-25%": 56,
-            "Strong 25%+": 32
-          }
-        }
-      }
-    },
-    {
-      "id": "appl-containers-limited",
-      "name": "APPL Containers Limited",
-      "status": "OPEN",
-      "dates": "December 17, 2026 – December 21, 2026",
-      "sector": "Industrial Manufacturing / Shipping & Specialised Containers",
-      "priceBand": "₹774 - ₹819",
-      "upperPrice": 819,
-      "lotSize": 18,
-      "issueSizeCr": 306.72,
-      "freshCr": 100.74,
-      "ofsCr": 205.98,
-      "gmpRs": 25,
-      "peRatio": 77.8,
-      "peerPe": 45.0,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          243.94,
-          325.82,
-          117.56
-        ],
-        "pat": [
-          26.19,
-          51.92,
-          15.74
-        ]
-      },
-      "pros": [
-        "Experienced Promoters with over two decades of manufacturing experience.",
-        "Large, automated facility in Bhavnagar, Gujarat with strong production capacity.",
-        "Strong industry tailwinds and a robust manufacturing order book."
-      ],
-      "cons": [
-        "Severe revenue drop and low capacity utilisation observed in FY26.",
-        "High dependence on a limited number of customers for orders."
-      ],
-      "brief": {
-        "business": "APPL Containers Limited is engaged in industrial manufacturing, specializing in shipping and specialised containers along with container leasing and industrial machinery.",
-        "governance": "Led by experienced promoters Hasmukhbhai Viradiya and Vallabhbhai Viradiya with over 20 years of industry experience.",
-        "sentiment": "The IPO has seen moderate subscription and a mild grey market premium indicating cautious market sentiment."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Weak",
-          "probs": {
-            "Strong": 1,
-            "Moderate": 3,
-            "Weak": 96
-          },
-          "note": "Financial performance shows volatility with a steep decline in FY26 due to the completion of a major single-customer order."
-        },
-        "governance": {
-          "score": 2.9,
-          "confidence": 68,
-          "note": "Promoters possess extensive domain experience with clean structural history."
-        },
-        "litigationRisk": {
-          "label": "Moderate (Yes)",
-          "yesProb": 45,
-          "noProb": 55,
-          "note": "No material litigations reported that could severely impact operations."
+          "yesProb": 37,
+          "noProb": 63,
+          "note": "No critical litigation highlighted in summary."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 14,
-            "Flat 0-10%": 67,
-            "Moderate 10-25%": 14,
-            "Strong 25%+": 5
+            "Negative": 22,
+            "Flat 0-10%": 56,
+            "Moderate 10-25%": 17,
+            "Strong 25%+": 6
           }
         }
       }
     },
     {
-      "id": "hotel-polo-towers-limited",
-      "name": "Hotel Polo Towers Limited",
-      "status": "OPEN",
-      "dates": "December 17, 2026 – December 21, 2026",
-      "sector": "Hospitality (Hotels, Resorts & Restaurants)",
-      "priceBand": "₹255 – ₹268",
-      "upperPrice": 268,
-      "lotSize": 55,
-      "issueSizeCr": 418.0,
-      "freshCr": 250.0,
-      "ofsCr": 168.0,
-      "gmpRs": 0.0,
-      "peRatio": 71.66,
-      "peerPe": 46.05,
+      "id": "sagar-defence-engineering-limited",
+      "name": "Sagar Defence Engineering Limited",
+      "status": "UPCOMING",
+      "dates": "December 22, 2026 – December 24, 2026",
+      "sector": "Aerospace & Defence",
+      "priceBand": "₹93 – ₹98",
+      "upperPrice": 98,
+      "lotSize": 153,
+      "issueSizeCr": 3409.5,
+      "freshCr": 1200,
+      "ofsCr": 2209.5,
+      "gmpRs": 27,
+      "peRatio": 246,
+      "peerPe": 229.89,
       "financials": {
         "years": [
           "FY24",
@@ -255,55 +101,135 @@
           "FY26"
         ],
         "revenue": [
-          89.93,
-          117.97,
-          131.26
+          39.5,
+          103.88,
+          254.59
         ],
         "pat": [
-          12.0,
-          22.09,
-          21.67
+          -6.26,
+          30.86,
+          87.9
         ]
       },
       "pros": [
-        "Dominant Regional Footprint: Largest hotel group in Northeast India's Seven Sister States with a 35-year early-mover moat.",
-        "Diversified High-Margin Revenue: Strong F&B and banquet/MICE business contributing nearly 40% of total revenue.",
-        "Healthy Top-line Growth & Occupancy: Delivered a 20.81% revenue CAGR with improving occupancy and rising ARR."
+        "End-to-End In-House Capabilities",
+        "Strong IP Portfolio",
+        "Rapid Growth & Order Visibility"
       ],
-      "cons": [],
+      "cons": [
+        "Extreme Customer Concentration"
+      ],
       "brief": {
-        "business": "Hotel Polo Towers Limited is a hospitality company operating hotels, resorts, and restaurants with a dominant presence in Northeast India.",
-        "governance": "No specific negative governance note highlighted in the brief.",
-        "sentiment": "Neutral to cautious due to high P/E ratio and low early subscription numbers."
+        "business": "Deep-tech unmanned and autonomous systems across maritime surface, underwater, aerial, and land domains.",
+        "governance": "Promoter-led defence engineering firm with a strong focus on indigenization under Atmanirbhar Bharat.",
+        "sentiment": "Positive sentiment driven by high growth and defense tailwinds, though tempered by high valuation and customer concentration."
       },
       "decision2": {
         "revenueQuality": {
-          "label": "Moderate",
+          "label": "Strong",
           "probs": {
-            "Strong": 34,
-            "Moderate": 63,
-            "Weak": 3
+            "Strong": 92,
+            "Moderate": 6,
+            "Weak": 2
           },
-          "note": "Steady top-line growth backed by strong F&B and room revenues."
+          "note": "Strong revenue growth at ~154% CAGR from FY24 to FY26."
         },
         "governance": {
-          "score": 3.1,
-          "confidence": 68,
-          "note": "Promoters selling via OFS."
+          "score": 2.8,
+          "confidence": 65,
+          "note": "Standard compliance for mainboard defence listings with necessary promoter lock-ins."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 42,
-          "noProb": 58,
-          "note": "None reported."
+          "yesProb": 38,
+          "noProb": 62,
+          "note": "No material adverse litigation affecting the ongoing IPO."
         },
         "listingBand": {
-          "topBand": "Negative",
+          "topBand": "Moderate 10-25%",
           "probs": {
-            "Negative": 39,
-            "Flat 0-10%": 38,
-            "Moderate 10-25%": 16,
-            "Strong 25%+": 6
+            "Negative": 10,
+            "Flat 0-10%": 30,
+            "Moderate 10-25%": 40,
+            "Strong 25%+": 21
+          }
+        }
+      }
+    },
+    {
+      "id": "transline-technologies-ltd",
+      "name": "Transline Technologies Ltd.",
+      "status": "UPCOMING",
+      "dates": "December 28, 2026 – December 30, 2026",
+      "sector": "Technology Solutions / Software Products",
+      "priceBand": "₹252 to ₹265",
+      "upperPrice": 265,
+      "lotSize": 56,
+      "issueSizeCr": 429.07,
+      "freshCr": 0,
+      "ofsCr": 429.07,
+      "gmpRs": 8,
+      "peRatio": 33.8,
+      "peerPe": 16.41,
+      "financials": {
+        "years": [
+          "FY24",
+          "FY25",
+          "FY26"
+        ],
+        "revenue": [
+          225.89,
+          371.08,
+          488.5
+        ],
+        "pat": [
+          35.47,
+          48.33,
+          70.3
+        ]
+      },
+      "pros": [
+        "Strong Government & PSU Relationships with deep institutional ties across Indian Railways, UIDAI, and smart city authorities.",
+        "Proprietary AI & SaaS IP with in-house R&D capabilities and higher-margin recurring software revenue.",
+        "High Capital Efficiency & Growth delivering robust revenue CAGR and strong return ratios."
+      ],
+      "cons": [
+        "High Government & Client Concentration with heavy reliance on government tenders.",
+        "Working Capital Intensive operations with negative operating cash flows."
+      ],
+      "brief": {
+        "business": "Transline Technologies Ltd. provides technology solutions and software products including AI-driven video surveillance, biometric authentication, and IT infrastructure.",
+        "governance": "Operates with institutional ties and promoter holdings through RKG Enterprises and associated entities.",
+        "sentiment": "Neutral to cautious due to 100% OFS structure and negative operating cash flows despite strong top-line growth."
+      },
+      "decision2": {
+        "revenueQuality": {
+          "label": "Strong",
+          "probs": {
+            "Strong": 88,
+            "Moderate": 9,
+            "Weak": 2
+          },
+          "note": "Rapid revenue growth from FY24 to FY26 with strong PAT expansion."
+        },
+        "governance": {
+          "score": 2.5,
+          "confidence": 66,
+          "note": "Deep institutional ties across Indian Railways, UIDAI, and smart city authorities."
+        },
+        "litigationRisk": {
+          "label": "Moderate (Yes)",
+          "yesProb": 46,
+          "noProb": 54,
+          "note": "No significant litigation concerns highlighted."
+        },
+        "listingBand": {
+          "topBand": "Flat 0-10%",
+          "probs": {
+            "Negative": 20,
+            "Flat 0-10%": 49,
+            "Moderate 10-25%": 22,
+            "Strong 25%+": 8
           }
         }
       }
