@@ -1,5 +1,6 @@
 import os
 import re
+import csv
 import json
 import time
 import requests
@@ -11,9 +12,38 @@ GEMINI4_SEARCH_MODELS = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
 EXTRACT_MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
 DECISIONS_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 
+LOG_CSV_PATH = "data/ipo_predictions_log.csv"
+IPOS_JSON_PATH = "data/ipos.json"
+WEIGHTS_JSON_PATH = "data/causal_weights.json"
+LEARNINGS_JSON_PATH = "data/gemini4_learnings.json"
+
+MIN_LEARNED_IPOS = 30  # Gemini 4 Prediction #2 unlocks once 30 listed IPOs are logged
+
+LOG_COLUMNS = [
+    "company_key",
+    "company_name",
+    "status",
+    "bidding_dates",
+    "issue_price_upper_rs",
+    "ai_gmp_predicted_pct",
+    "ai_causal_ml_predicted_pct",
+    "ai_decision2_band",
+    "ai_learned_predicted_pct",
+    "real_listing_date",
+    "real_listing_open_rs",
+    "real_listing_open_gain_pct",
+    "real_listing_close_rs",
+    "real_listing_close_gain_pct",
+    "causal_ml_error_pct",
+    "gmp_error_pct",
+    "learned_error_pct",
+    "first_seen_utc",
+    "last_updated_utc",
+]
+
 PREFERRED_SOURCES = (
-    "Prefer authoritative Indian IPO & RHP sources: Groww (especially its Strengths/Pros & Risks/Cons section), "
-    "INDmoney, Economic Times, Chittorgarh, Zerodha IPO, InvestorGain, IPO Watch (for GMP & subscription), "
+    "Prefer authoritative Indian IPO & RHP sources: Groww, Zerodha IPO, INDmoney, "
+    "Chittorgarh, Economic Times, InvestorGain, IPO Watch (for GMP & subscription), "
     "Moneycontrol, Livemint, Business Standard, NSE/BSE filings, and SEBI RHP summaries."
 )
 
@@ -79,10 +109,73 @@ FALLBACK_D2_SCHEMA = {
     ],
 }
 
+LISTING_CHECK_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "is_listed": {"type": "BOOLEAN"},
+        "listing_date": {"type": "STRING"},
+        "listing_open_price_rs": {"type": "NUMBER"},
+        "listing_close_price_rs": {"type": "NUMBER"},
+    },
+    "required": ["is_listed", "listing_date", "listing_open_price_rs", "listing_close_price_rs"],
+}
+
+LEARNED_PRED_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "learnedGainPct": {"type": "NUMBER"},
+        "rationale": {"type": "STRING"},
+    },
+    "required": ["learnedGainPct", "rationale"],
+}
+
 def log(msg: str):
     print(msg, flush=True)
 
-def post_gemini(models: list[str], payload: dict, timeout: int = 40) -> dict:
+def make_company_key(name: str) -> str:
+    cleaned = re.sub(r"\b(limited|ltd|private|pvt)\b", "", name.lower())
+    return re.sub(r"[^a-z0-9]+", "", cleaned)
+
+def load_causal_weights() -> dict:
+    default = {
+        "intercept": -6.3,
+        "coefFreshPct": 0.21,
+        "coefRevCagr": 0.18,
+        "coefLitigation": -6.8,
+        "coefExcessPe": -0.17,
+        "coefGmpSignal": 0.55,
+    }
+    if os.path.exists(WEIGHTS_JSON_PATH):
+        try:
+            with open(WEIGHTS_JSON_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return default
+
+def compute_causal_gain_pct(ipo: dict, w: dict) -> float:
+    issue_size = max(float(ipo.get("issueSizeCr") or 1), 1.0)
+    fresh_pct = (float(ipo.get("freshCr") or 0) / issue_size) * 100.0
+    rev = ipo.get("financials", {}).get("revenue", [1, 1, 1])
+    rev0 = max(float(rev[0] or 1), 1.0)
+    rev2 = max(float(rev[2] or 1), 1.0)
+    rev_cagr = min(((rev2 / rev0) ** 0.5 - 1.0) * 100.0, 100.0)
+    lit_prob = float(ipo.get("decision2", {}).get("litigationRisk", {}).get("yesProb", 0)) / 100.0
+    excess_pe = float(ipo.get("peRatio") or 35) - float(ipo.get("peerPe") or 30)
+    upper = max(float(ipo.get("upperPrice") or 1), 1.0)
+    gmp_pct = (float(ipo.get("gmpRs") or 0) / upper) * 100.0
+
+    pred = (
+        float(w.get("intercept", 0))
+        + float(w.get("coefFreshPct", 0)) * fresh_pct
+        + float(w.get("coefRevCagr", 0)) * rev_cagr
+        + float(w.get("coefLitigation", 0)) * lit_prob
+        + float(w.get("coefExcessPe", 0)) * excess_pe
+        + float(w.get("coefGmpSignal", 0.55)) * gmp_pct
+    )
+    return round(pred, 2)
+
+def post_gemini(models: list[str], payload: dict, timeout: int = 45) -> dict:
     last_error = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={PAID_KEY}"
@@ -109,10 +202,21 @@ def call_gemini4_search(prompt: str) -> str:
         "tools": [{"google_search": {}}],
         "generationConfig": {
             "thinkingConfig": {"thinkingLevel": "low"},
-            "maxOutputTokens": 1500,
+            "maxOutputTokens": 1800,
         },
     }
-    data = post_gemini(GEMINI4_SEARCH_MODELS, payload, timeout=40)
+    data = post_gemini(GEMINI4_SEARCH_MODELS, payload, timeout=45)
+    return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+
+def call_gemini4_reasoning(prompt: str, thinking_level: str = "medium", max_tokens: int = 1600) -> str:
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "thinkingConfig": {"thinkingLevel": thinking_level},
+            "maxOutputTokens": max_tokens,
+        },
+    }
+    data = post_gemini(GEMINI4_SEARCH_MODELS, payload, timeout=60)
     return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
 
 def call_paid_json(prompt: str, schema: dict) -> dict | list:
@@ -123,7 +227,7 @@ def call_paid_json(prompt: str, schema: dict) -> dict | list:
             "responseSchema": schema,
         },
     }
-    data = post_gemini(EXTRACT_MODELS, payload, timeout=40)
+    data = post_gemini(EXTRACT_MODELS, payload, timeout=45)
     raw = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
     return json.loads(raw)
 
@@ -210,17 +314,172 @@ def score_with_decision2_or_fallback(brief: str) -> dict:
         FALLBACK_D2_SCHEMA,
     )
 
+def load_prediction_log() -> dict[str, dict]:
+    rows_by_key = {}
+    if os.path.exists(LOG_CSV_PATH):
+        with open(LOG_CSV_PATH, "r", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                key = row.get("company_key") or make_company_key(row.get("company_name", ""))
+                if key:
+                    rows_by_key[key] = row
+    elif os.path.exists(IPOS_JSON_PATH):
+        try:
+            with open(IPOS_JSON_PATH, "r", encoding="utf-8") as f:
+                existing = json.load(f).get("ipos", [])
+            weights = load_causal_weights()
+            now_iso = datetime.now(timezone.utc).isoformat()
+            for ipo in existing:
+                key = make_company_key(ipo.get("name", ""))
+                upper = float(ipo.get("upperPrice") or 0)
+                if not key or upper <= 0:
+                    continue
+                gmp_pct = round((float(ipo.get("gmpRs") or 0) / upper) * 100.0, 2)
+                causal_pct = compute_causal_gain_pct(ipo, weights)
+                rows_by_key[key] = {
+                    "company_key": key,
+                    "company_name": ipo["name"],
+                    "status": ipo.get("status", "UPCOMING"),
+                    "bidding_dates": ipo.get("dates", ""),
+                    "issue_price_upper_rs": upper,
+                    "ai_gmp_predicted_pct": gmp_pct,
+                    "ai_causal_ml_predicted_pct": causal_pct,
+                    "ai_decision2_band": ipo.get("decision2", {}).get("listingBand", {}).get("topBand", ""),
+                    "ai_learned_predicted_pct": "",
+                    "real_listing_date": "",
+                    "real_listing_open_rs": "",
+                    "real_listing_open_gain_pct": "",
+                    "real_listing_close_rs": "",
+                    "real_listing_close_gain_pct": "",
+                    "causal_ml_error_pct": "",
+                    "gmp_error_pct": "",
+                    "learned_error_pct": "",
+                    "first_seen_utc": now_iso,
+                    "last_updated_utc": now_iso,
+                }
+        except Exception as e:
+            log(f"Seed log warning: {e}")
+    return rows_by_key
+
+def reconcile_listed_ipos(rows_by_key: dict[str, dict]):
+    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    now_iso = datetime.now(timezone.utc).isoformat()
+
+    for key, row in rows_by_key.items():
+        if row.get("real_listing_open_gain_pct"):
+            continue
+
+        cname = row["company_name"]
+        upper = float(row.get("issue_price_upper_rs") or 0)
+        if upper <= 0:
+            continue
+
+        log(f"Checking listing outcome for tracked IPO: {cname}...")
+        try:
+            search_text = call_gemini4_search(
+                f"As of {today}, has the Indian Mainboard IPO '{cname}' (issue price Rs {upper}) "
+                "already debuted/listed on NSE or BSE? Check NSE/BSE, Chittorgarh, Moneycontrol, Groww, Economic Times. "
+                "If YES, give exact listing date, NSE/BSE listing OPEN price (Rs), and listing day CLOSE price (Rs). "
+                "If it has NOT listed yet, clearly state it has not listed yet."
+            )
+            chk = call_paid_json(
+                f"Determine if '{cname}' has listed on NSE/BSE based strictly on this text. "
+                f"If not listed yet, set is_listed=false and 0 for prices:\n\n{search_text}",
+                LISTING_CHECK_SCHEMA,
+            )
+
+            open_px = float(chk.get("listing_open_price_rs") or 0)
+            close_px = float(chk.get("listing_close_price_rs") or 0)
+            if chk.get("is_listed") and open_px > 0:
+                open_gain = round(((open_px - upper) / upper) * 100.0, 2)
+                close_gain = round(((close_px - upper) / upper) * 100.0, 2) if close_px > 0 else open_gain
+                ai_causal = float(row.get("ai_causal_ml_predicted_pct") or 0)
+                ai_gmp = float(row.get("ai_gmp_predicted_pct") or 0)
+                ai_learned_raw = row.get("ai_learned_predicted_pct", "")
+
+                row["status"] = "LISTED"
+                row["real_listing_date"] = chk.get("listing_date", today)
+                row["real_listing_open_rs"] = open_px
+                row["real_listing_open_gain_pct"] = open_gain
+                row["real_listing_close_rs"] = close_px if close_px > 0 else open_px
+                row["real_listing_close_gain_pct"] = close_gain
+                row["causal_ml_error_pct"] = round(open_gain - ai_causal, 2)
+                row["gmp_error_pct"] = round(open_gain - ai_gmp, 2)
+                if ai_learned_raw not in ("", None):
+                    row["learned_error_pct"] = round(open_gain - float(ai_learned_raw), 2)
+                row["last_updated_utc"] = now_iso
+                log(f"  -> LISTED! {cname}: Open ₹{open_px} ({open_gain:+.2f}% vs Causal {ai_causal:+.2f}%)")
+            else:
+                log(f"  -> Not listed yet: {cname}")
+            time.sleep(1.0)
+        except Exception as e:
+            log(f"  -> Listing check warning for {cname}: {e}")
+
+def train_gemini4_learnings(listed_rows: list[dict]) -> str:
+    """Once >= 30 IPOs are listed, Gemini 4 extracts empirical bias/calibration rules."""
+    summary_lines = [
+        f"{r['company_name']} | Issue ₹{r['issue_price_upper_rs']} | GMP_Pred: {r['ai_gmp_predicted_pct']}% | "
+        f"Causal_Pred: {r['ai_causal_ml_predicted_pct']}% | D2_Band: {r['ai_decision2_band']} | "
+        f"Real_Open: {r['real_listing_open_gain_pct']}% | Real_Close: {r['real_listing_close_gain_pct']}% | "
+        f"Causal_Err: {r['causal_ml_error_pct']}%"
+        for r in listed_rows[-60:]
+    ]
+    table_text = "\n".join(summary_lines)
+    log(f"Running Gemini 4 Empirical Learning on {len(listed_rows)} listed IPOs...")
+    playbook = call_gemini4_reasoning(
+        f"You are analyzing {len(listed_rows)} real Indian Mainboard IPO outcomes from our tracker:\n\n"
+        f"{table_text}\n\n"
+        "Identify 5 concrete, quantitative calibration rules for predicting future IPO listing open gain % "
+        "(e.g., when GMP over-predicts or under-predicts, how Decision 2 bands map to actual open gains, "
+        "and how much to adjust Causal ML predictions). Be concise and specific with numbers.",
+        thinking_level="medium",
+        max_tokens=1500,
+    )
+    os.makedirs("data", exist_ok=True)
+    with open(LEARNINGS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
+                "listedCount": len(listed_rows),
+                "playbook": playbook,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+    return playbook
+
+def predict_with_gemini4_learning(ipo: dict, pred1_causal: float, pred1_gmp: float, playbook: str) -> tuple[float, str]:
+    """Prediction #2: Uses Gemini 4 + empirical 30-IPO playbook to forecast listing gain %."""
+    prompt = (
+        f"Company: {ipo['name']} ({ipo['sector']})\n"
+        f"Issue Size: ₹{ipo['issueSizeCr']} Cr (Fresh ₹{ipo['freshCr']} Cr / OFS ₹{ipo['ofsCr']} Cr)\n"
+        f"P/E: {ipo['peRatio']}x vs Peer P/E: {ipo['peerPe']}x\n"
+        f"3-Yr Revenue (₹ Cr): {ipo['financials']['revenue']} | PAT: {ipo['financials']['pat']}\n"
+        f"Pros: {ipo['pros']} | Cons: {ipo['cons']}\n"
+        f"Prediction #1 (Current Approach) -> GMP Est: {pred1_gmp:+.2f}%, Causal ML Est: {pred1_causal:+.2f}%, "
+        f"Decision 2 Band: {ipo['decision2']['listingBand']['topBand']}, "
+        f"Litigation Risk: {ipo['decision2']['litigationRisk']['yesProb']}%\n\n"
+        f"EMPIRICAL PLAYBOOK LEARNED FROM 30+ REAL INDIAN IPOs:\n{playbook}\n\n"
+        "Give Prediction #2: your calibrated listing open gain % forecast and a 1-sentence rationale referencing the learned rules."
+    )
+    raw = call_gemini4_reasoning(prompt, thinking_level="low", max_tokens=600)
+    out = call_paid_json(
+        f"Extract the numeric 'learnedGainPct' and 1-sentence 'rationale' from this forecast:\n\n{raw}",
+        LEARNED_PRED_SCHEMA,
+    )
+    return round(float(out["learnedGainPct"]), 2), out["rationale"]
+
 def discover_upcoming_ipos() -> list[str]:
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     log("Step 1: Gemini 4 searching for OPEN & UPCOMING Indian Mainboard IPOs...")
     raw_list = call_gemini4_search(
-        f"As of {today}, list up to 6 currently OPEN or UPCOMING Indian Mainboard IPOs "
+        f"As of {today}, list up to 8 currently OPEN or UPCOMING Indian Mainboard IPOs "
         "on NSE/BSE (not SME IPOs) that have ALREADY announced an official price band (in Rs) and bidding dates. "
         "Do NOT include unannounced rumored IPOs, headings, or 'Not Available'. "
         f"{PREFERRED_SOURCES} Return only the company names as a plain bulleted list."
     )
     names = call_paid_json(
-        "Extract ONLY valid real company names from this list into a JSON array (max 6 items). "
+        "Extract ONLY valid real company names from this list into a JSON array (max 8 items). "
         f"Ignore any 'Not Available', 'None', or placeholder text:\n\n{raw_list}",
         {"type": "ARRAY", "items": {"type": "STRING"}},
     )
@@ -228,25 +487,26 @@ def discover_upcoming_ipos() -> list[str]:
         n.strip() for n in names
         if n and not any(bad in n.lower() for bad in ("not available", "unknown", "none", "n/a", "tba"))
     ]
-    return clean_names[:6]
+    return clean_names[:8]
 
-def process_ipo(company: str) -> dict:
+def process_ipo(company: str, weights: dict, playbook: str | None) -> dict:
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     brief = call_gemini4_search(
         f"As of {today}, research the Indian Mainboard IPO '{company}'. {PREFERRED_SOURCES}\n"
-        "Provide exact verified numbers and Groww/RHP Pros & Cons:\n"
+        "IMPORTANT: On Groww, Risks are behind a second tab, so ALSO check Zerodha IPO, INDmoney, and RHP reviews specifically for Risks.\n"
+        "Provide exact verified numbers and Pros & Cons:\n"
         "1. Status (OPEN or UPCOMING), bidding dates, expected listing date, sector.\n"
         "2. Price band (Rs), upper price, lot size, total issue size (Rs Cr), Fresh Issue (Rs Cr), OFS (Rs Cr).\n"
         "3. Latest indicative GMP (Rs), subscription status, P/E ratio and industry peer P/E.\n"
         "4. Last 3 fiscal years (FY24, FY25, FY26) Revenue (Rs Cr) and PAT / Net Profit (Rs Cr).\n"
-        "5. Groww IPO Strengths (Pros) — 3 concise points & Objects of the issue.\n"
-        "6. Groww IPO Risks (Cons) — 3 concise points, promoter/leadership updates, pending litigation/tax notices, and market sentiment."
+        "5. Strengths / Pros (3 specific points from Groww/Zerodha/INDmoney) & Objects of the issue.\n"
+        "6. Risks / Cons (MUST include 3 specific business/RHP risks from Zerodha/INDmoney/Groww/Chittorgarh such as client concentration, tariffs, litigation, tax notices, valuation, or debt) and market sentiment."
     )
 
     d = call_paid_json(
         "Extract structured numbers and concise summaries from this IPO brief. "
-        "In 'pros', give 2-3 short crisp bullet strings from Groww Strengths (Pros). "
-        "In 'cons', give 2-3 short crisp bullet strings from Groww Risks (Cons). "
+        "In 'pros', give 3 short crisp bullet strings from Strengths (Pros). "
+        "In 'cons', NEVER leave empty—always give 3 specific risk bullet strings. "
         "Use 0 if a numeric figure is missing.\n\nBRIEF:\n" + brief,
         EXTRACT_SCHEMA,
     )
@@ -266,7 +526,7 @@ def process_ipo(company: str) -> dict:
     lit_label = "Elevated (Yes)" if lit_yes >= 55 else "Moderate (Yes)" if lit_yes >= 35 else "Low (No)"
     slug = re.sub(r"[^a-z0-9]+", "-", d["name"].lower()).strip("-")
 
-    return {
+    ipo_obj = {
         "id": slug,
         "name": d["name"],
         "status": d["status"],
@@ -324,16 +584,92 @@ def process_ipo(company: str) -> dict:
                 },
             },
         },
+        "learnedPredictionPct": None,
+        "learnedRationale": "",
     }
 
+    if playbook:
+        pred1_causal = compute_causal_gain_pct(ipo_obj, weights)
+        pred1_gmp = round((float(ipo_obj["gmpRs"]) / max(float(ipo_obj["upperPrice"]), 1.0)) * 100.0, 2)
+        lpct, lnote = predict_with_gemini4_learning(ipo_obj, pred1_causal, pred1_gmp, playbook)
+        ipo_obj["learnedPredictionPct"] = lpct
+        ipo_obj["learnedRationale"] = lnote
+
+    return ipo_obj
+
+def upsert_predictions(rows_by_key: dict[str, dict], ipos: list[dict], weights: dict):
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for ipo in ipos:
+        key = make_company_key(ipo["name"])
+        upper = float(ipo["upperPrice"])
+        gmp_pct = round((float(ipo["gmpRs"]) / max(upper, 1.0)) * 100.0, 2)
+        causal_pct = compute_causal_gain_pct(ipo, weights)
+        learned_pct = ipo.get("learnedPredictionPct")
+        band = ipo["decision2"]["listingBand"]["topBand"]
+
+        existing = rows_by_key.get(key)
+        if existing and existing.get("real_listing_open_gain_pct"):
+            continue
+
+        rows_by_key[key] = {
+            "company_key": key,
+            "company_name": ipo["name"],
+            "status": ipo["status"],
+            "bidding_dates": ipo.get("dates", ""),
+            "issue_price_upper_rs": upper,
+            "ai_gmp_predicted_pct": gmp_pct,
+            "ai_causal_ml_predicted_pct": causal_pct,
+            "ai_decision2_band": band,
+            "ai_learned_predicted_pct": "" if learned_pct is None else learned_pct,
+            "real_listing_date": existing.get("real_listing_date", "") if existing else "",
+            "real_listing_open_rs": existing.get("real_listing_open_rs", "") if existing else "",
+            "real_listing_open_gain_pct": "",
+            "real_listing_close_rs": existing.get("real_listing_close_rs", "") if existing else "",
+            "real_listing_close_gain_pct": "",
+            "causal_ml_error_pct": "",
+            "gmp_error_pct": "",
+            "learned_error_pct": "",
+            "first_seen_utc": existing.get("first_seen_utc", now_iso) if existing else now_iso,
+            "last_updated_utc": now_iso,
+        }
+
+def save_prediction_log(rows_by_key: dict[str, dict]):
+    os.makedirs("data", exist_ok=True)
+    ordered = sorted(rows_by_key.values(), key=lambda r: r.get("first_seen_utc", ""), reverse=True)
+    with open(LOG_CSV_PATH, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=LOG_COLUMNS)
+        writer.writeheader()
+        for row in ordered:
+            writer.writerow({col: row.get(col, "") for col in LOG_COLUMNS})
+    log(f"Saved {len(ordered)} tracked IPO rows to {LOG_CSV_PATH}")
+
 def main():
+    weights = load_causal_weights()
+    log_rows = load_prediction_log()
+
+    # 1. Reconcile any tracked IPOs that may have listed over the last 2 days
+    reconcile_listed_ipos(log_rows)
+
+    # 2. Check if >= 30 listed IPOs exist to unlock Gemini 4 Prediction #2
+    listed_rows = [
+        r for r in log_rows.values()
+        if r.get("status") == "LISTED" and r.get("real_listing_open_gain_pct") not in ("", None)
+    ]
+    listed_count = len(listed_rows)
+    log(f"Listed IPOs in accuracy database: {listed_count} / {MIN_LEARNED_IPOS}")
+
+    playbook = None
+    if listed_count >= MIN_LEARNED_IPOS:
+        playbook = train_gemini4_learnings(listed_rows)
+
+    # 3. Discover & score current OPEN/UPCOMING IPOs (Prediction #1 + Prediction #2 if unlocked)
     companies = discover_upcoming_ipos()
     log(f"Discovered IPOs: {companies}")
     results = []
     for name in companies:
         try:
             log(f"Processing {name}...")
-            results.append(process_ipo(name))
+            results.append(process_ipo(name, weights, playbook))
             time.sleep(1.5)
         except Exception as e:
             log(f"Skipped {name}: {e}")
@@ -342,14 +678,22 @@ def main():
         raise RuntimeError("No valid IPOs processed; keeping existing data/ipos.json untouched.")
 
     os.makedirs("data", exist_ok=True)
-    with open("data/ipos.json", "w", encoding="utf-8") as f:
+    with open(IPOS_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(
-            {"lastUpdatedUtc": datetime.now(timezone.utc).isoformat(), "ipos": results},
+            {
+                "lastUpdatedUtc": datetime.now(timezone.utc).isoformat(),
+                "listedCount": listed_count,
+                "learningThreshold": MIN_LEARNED_IPOS,
+                "ipos": results,
+            },
             f,
             indent=2,
             ensure_ascii=False,
         )
-    log(f"Successfully updated {len(results)} valid IPOs with Groww Pros & Cons!")
+
+    upsert_predictions(log_rows, results, weights)
+    save_prediction_log(log_rows)
+    log(f"Done! Updated {len(results)} IPOs | Tracked History: {listed_count}/{MIN_LEARNED_IPOS} listed.")
 
 if __name__ == "__main__":
     main()
