@@ -34,7 +34,6 @@
         </div>
       </div>
 
-      <!-- View Switcher + Sync Status -->
       <div class="flex items-center gap-3 flex-wrap">
         <div class="inline-flex bg-slate-900 p-1 rounded-lg border border-slate-800">
           <button id="btnViewDetail" onclick="switchView('DETAIL')"
@@ -63,7 +62,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h2 class="text-lg font-bold text-white">All Upcoming & Open Mainboard IPOs</h2>
-          <p class="text-xs text-slate-400">Click any company row to open its full 3-year charts, scorecards & Causal ML simulator.</p>
+          <p class="text-xs text-slate-400">Click any company row to open its full 3-year charts, scorecards & dual AI predictions.</p>
         </div>
       </div>
       <div class="overflow-x-auto">
@@ -75,8 +74,8 @@
               <th class="py-3 px-3">Bidding Range</th>
               <th class="py-3 px-3">Min Invest</th>
               <th class="py-3 px-3">Issue (Fresh / OFS)</th>
-              <th class="py-3 px-3">Expected Profit (GMP)</th>
-              <th class="py-3 px-3">Causal ML Est.</th>
+              <th class="py-3 px-3">Pred #1: GMP / Causal</th>
+              <th class="py-3 px-3">Pred #2: G4 Learned</th>
               <th class="py-3 px-3">AI Risk Snapshot</th>
             </tr>
           </thead>
@@ -107,7 +106,7 @@
         <div id="ipoList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- 2. NEW: Pros & Cons Summary Card (Groww / RHP) -->
+      <!-- 2. Pros & Cons Snapshot (Groww / Zerodha / RHP) -->
       <div class="card p-4 border-emerald-500/20">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Pros & Cons Snapshot</h3>
@@ -173,8 +172,8 @@
           </div>
         </div>
 
-        <!-- 4 Clean Highlight Boxes -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+        <!-- Top 3 Core Issue KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
           <div class="card-soft p-3.5">
             <div class="text-[11px] text-slate-400 font-medium">Bidding Range</div>
             <div id="kpiPriceBand" class="text-lg font-extrabold text-white mt-1">—</div>
@@ -182,7 +181,7 @@
           </div>
 
           <div class="card-soft p-3.5">
-            <div class="text-[11px] text-slate-400 font-medium">Expected Profit (GMP)</div>
+            <div class="text-[11px] text-slate-400 font-medium">Indicative GMP Profit</div>
             <div id="kpiExpectedProfit" class="text-lg font-extrabold mt-1">—</div>
             <div id="kpiEstPrice" class="text-[11px] text-slate-400 mt-1">—</div>
           </div>
@@ -192,11 +191,29 @@
             <div id="kpiIssueSize" class="text-lg font-extrabold text-white mt-1">—</div>
             <div id="kpiSplit" class="text-[11px] text-sky-300 mt-1 font-medium">—</div>
           </div>
+        </div>
 
-          <div class="card-soft p-3.5 border-purple-500/30">
-            <div class="text-[11px] text-purple-300 font-medium">Causal ML Fair Gain</div>
-            <div id="kpiCausalReturn" class="text-lg font-extrabold text-purple-400 mt-1">—</div>
-            <div id="kpiCausalCI" class="text-[11px] text-slate-400 mt-1">—</div>
+        <!-- Dual AI Profit Predictions Comparison Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <!-- Prediction #1: Current Approach -->
+          <div class="bg-purple-950/20 border border-purple-500/30 rounded-xl p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Prediction #1 • Current Approach</span>
+              <span class="text-[10px] font-mono text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded">Causal ML + GMP</span>
+            </div>
+            <div class="flex items-baseline gap-3 mt-1.5">
+              <span id="kpiCausalReturn" class="text-2xl font-extrabold text-purple-400">—</span>
+              <span id="kpiCausalCI" class="text-[11px] text-slate-400">—</span>
+            </div>
+          </div>
+
+          <!-- Prediction #2: Gemini 4 Empirical Learning (Unlocks at 30 Listed IPOs) -->
+          <div class="bg-sky-950/20 border border-sky-500/30 rounded-xl p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Prediction #2 • Gemini 4 Learned</span>
+              <span id="pred2Badge" class="text-[10px] font-mono text-sky-300 bg-sky-500/15 px-2 py-0.5 rounded">0 / 30 Listed</span>
+            </div>
+            <div id="pred2Body" class="mt-1.5"></div>
           </div>
         </div>
       </div>
@@ -390,45 +407,9 @@
           governance: { score: 3.1, confidence: 76, note: "High 87% promoter stake post-IPO, tempered by pending tax/GST notices & Muegge dispute." },
           litigationRisk: { label: "Elevated (Yes)", yesProb: 68, noProb: 32, note: "Promoter tax dispute (₹9.49 Cr) and Dubai court disclosure objection create regulatory risk." },
           listingBand: { topBand: "Strong 25%+", probs: { "Negative": 4, "Flat 0-10%": 10, "Moderate 10-25%": 24, "Strong 25%+": 62 } }
-        }
-      },
-      {
-        id: "carlsberg-india",
-        name: "Carlsberg India Ltd.",
-        status: "OPEN",
-        dates: "Bidding: 17 Dec – 21 Dec 2026 • Expected Listing: 24 Dec 2026",
-        sector: "Breweries & Beverages",
-        priceBand: "₹404 – ₹425",
-        upperPrice: 425,
-        lotSize: 35,
-        issueSizeCr: 3672.8,
-        freshCr: 0.0,
-        ofsCr: 3672.8,
-        gmpRs: 104,
-        peRatio: 45.8,
-        peerPe: 52.0,
-        financials: { years: ["FY24", "FY25", "FY26"], revenue: [2961.94, 3438.26, 3891.96], pat: [321.03, 437.94, 534.51] },
-        pros: [
-          "India's #2 brewer (Tuborg, Carlsberg) across 7 owned breweries",
-          "Virtually debt-free balance sheet with 61.7% RoCE",
-          "Consistent net profit expansion (₹321 Cr to ₹535 Cr)"
-        ],
-        cons: [
-          "100% Offer for Sale (OFS) — zero fresh cash goes to the company",
-          "Heavy ~70% revenue dependence on single brand (Tuborg Strong)",
-          "Highly regulated state excise duties & legacy CCI cartel history"
-        ],
-        brief: {
-          business: "India's #2 brewer (Tuborg, Carlsberg, 1664 Blanc) with 7 breweries. Debt-free with 61.7% RoCE. 100% OFS (parent company cashing out).",
-          governance: "Strong MNC oversight from Carlsberg A/S. Legacy CCI cartel penalty (₹111.4 Cr paid); Oct 2026 NCLT plea vs Accord Distillers dismissed.",
-          sentiment: "Subscribed 1.47x by Day 2 midday alongside a ₹1,102 Cr anchor book. Live GMP ~₹90–₹104 (+21% to +24.5%)."
         },
-        decision2: {
-          revenueQuality: { label: "Strong", probs: { Strong: 74, Moderate: 22, Weak: 4 }, note: "Steady 14.6% net revenue growth and net profit climbing from ₹321 Cr to ₹535 Cr." },
-          governance: { score: 4.1, confidence: 84, note: "Clean MNC financial controls and zero debt, offset slightly by 100% OFS structure." },
-          litigationRisk: { label: "Moderate (Yes)", yesProb: 44, noProb: 56, note: "Company settled CCI fine, though routine state excise disputes & ex-staff appeal remain." },
-          listingBand: { topBand: "Moderate 10-25%", probs: { "Negative": 5, "Flat 0-10%": 17, "Moderate 10-25%": 52, "Strong 25%+": 26 } }
-        }
+        learnedPredictionPct: null,
+        learnedRationale: ""
       },
       {
         id: "sagar-defence",
@@ -466,7 +447,9 @@
           governance: { score: 4.3, confidence: 81, note: "Cleanest litigation profile in this batch, though 65% seller OFS is worth noting." },
           litigationRisk: { label: "Low (No)", yesProb: 12, noProb: 88, note: "Zero criminal, statutory, or tax litigation reported in prospectus." },
           listingBand: { topBand: "Strong 25%+", probs: { "Negative": 6, "Flat 0-10%": 14, "Moderate 10-25%": 32, "Strong 25%+": 48 } }
-        }
+        },
+        learnedPredictionPct: null,
+        learnedRationale: ""
       },
       {
         id: "supreet-chemicals",
@@ -504,7 +487,9 @@
           governance: { score: 3.9, confidence: 79, note: "Zero OFS shows promoter conviction; watch capex execution timelines." },
           litigationRisk: { label: "Low (No)", yesProb: 22, noProb: 78, note: "Standard chemical-sector compliance profile with no major red flags." },
           listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 16, "Flat 0-10%": 54, "Moderate 10-25%": 24, "Strong 25%+": 6 } }
-        }
+        },
+        learnedPredictionPct: null,
+        learnedRationale: ""
       },
       {
         id: "krishna-buildspace",
@@ -542,45 +527,9 @@
           governance: { score: 3.4, confidence: 74, note: "30-year operating record, offset by Gujarat contractor-registration legal case." },
           litigationRisk: { label: "Moderate (Yes)", yesProb: 52, noProb: 48, note: "Unresolved Gujarat registration dispute could impact future state contracts." },
           listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 22, "Flat 0-10%": 58, "Moderate 10-25%": 17, "Strong 25%+": 3 } }
-        }
-      },
-      {
-        id: "appl-containers",
-        name: "APPL Containers Ltd.",
-        status: "OPEN",
-        dates: "Bidding: 17 Dec – 21 Dec 2026 • Expected Listing: 24 Dec 2026",
-        sector: "Shipping Containers",
-        priceBand: "₹774 – ₹819",
-        upperPrice: 819,
-        lotSize: 18,
-        issueSizeCr: 306.72,
-        freshCr: 100.74,
-        ofsCr: 205.98,
-        gmpRs: 24,
-        peRatio: 52.0,
-        peerPe: 29.0,
-        financials: { years: ["FY24", "FY25", "FY26"], revenue: [243.90, 325.80, 117.60], pat: [26.20, 51.90, 15.70] },
-        pros: [
-          "15,000 TEU domestic container manufacturing capacity at Bhavnagar",
-          "Strong Day-1 QIB institutional subscription (10.71x)",
-          "₹100.7 Cr fresh cash helps pare debt and support working capital"
-        ],
-        cons: [
-          "FY26 revenue fell 64% and PAT dropped 70% on Chinese competition",
-          "Factory capacity utilization slumped from 49.3% to 20.7%",
-          "67% OFS by 8 promoter family members at steep ~52x P/E"
-        ],
-        brief: {
-          business: "Bhavnagar container maker hit by Chinese competition; factory utilization fell from 49% to 21% in FY26.",
-          governance: "8 promoter family members selling ₹206 Cr via OFS (67% of the IPO); ₹100.7 Cr fresh cash for working capital & debt.",
-          sentiment: "Split demand: big institutions (QIB) bid 10.7x on Day 1 while retail lagged at 0.31x. GMP ~₹24 (+2.9%)."
         },
-        decision2: {
-          revenueQuality: { label: "Weak", probs: { Strong: 6, Moderate: 20, Weak: 74 }, note: "64% revenue drop and 70% profit fall in FY26 highlight sharp business cyclicality." },
-          governance: { score: 3.0, confidence: 72, note: "Large 67% promoter family cash-out right after a steep earnings decline." },
-          litigationRisk: { label: "Low (No)", yesProb: 25, noProb: 75, note: "Main risk is Chinese price competition rather than major courtroom disputes." },
-          listingBand: { topBand: "Flat 0-10%", probs: { "Negative": 34, "Flat 0-10%": 48, "Moderate 10-25%": 15, "Strong 25%+": 3 } }
-        }
+        learnedPredictionPct: null,
+        learnedRationale: ""
       }
     ];
 
@@ -588,6 +537,8 @@
     let activeFilter = "ALL";
     let financialChartInstance = null;
     let issueMixChartInstance = null;
+    let LISTED_COUNT = 0;
+    let LEARNING_THRESHOLD = 30;
 
     let CAUSAL_WEIGHTS = {
       sampleSize: 0,
@@ -671,6 +622,9 @@
         const minInv = (ipo.upperPrice * ipo.lotSize).toLocaleString("en-IN");
         const causal = computeCausalPrediction(ipo);
         const statusCls = ipo.status === "OPEN" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        const pred2Cell = ipo.learnedPredictionPct !== null && ipo.learnedPredictionPct !== undefined
+          ? `<span class="font-mono font-bold text-sky-400">${ipo.learnedPredictionPct >= 0 ? "+" : ""}${ipo.learnedPredictionPct.toFixed(1)}%</span>`
+          : `<span class="text-[11px] text-slate-400">Learning (${LISTED_COUNT}/${LEARNING_THRESHOLD})</span>`;
 
         return `
           <tr onclick="selectIpo('${ipo.id}'); switchView('DETAIL');" class="hover:bg-slate-800/50 cursor-pointer transition">
@@ -679,10 +633,10 @@
             <td class="py-3.5 px-3 font-medium text-slate-200">${ipo.priceBand}</td>
             <td class="py-3.5 px-3 text-slate-300">₹${minInv}<div class="text-[10px] text-slate-500">${ipo.lotSize} shares</div></td>
             <td class="py-3.5 px-3 text-slate-300">₹${ipo.issueSizeCr} Cr<div class="text-[10px] text-sky-400">${freshPct}% Fresh / ${100 - freshPct}% OFS</div></td>
-            <td class="py-3.5 px-3 font-mono font-bold ${Number(gmpPct) >= 15 ? 'text-emerald-400' : Number(gmpPct) > 0 ? 'text-amber-300' : 'text-slate-400'}">
-              +${gmpPct}% <span class="text-[10px] font-normal text-slate-400">(₹${ipo.gmpRs})</span>
+            <td class="py-3.5 px-3 font-mono font-bold text-purple-400">
+              ${causal.mean >= 0 ? '+' : ''}${causal.mean.toFixed(1)}% <span class="text-[10px] text-slate-400">(GMP +${gmpPct}%)</span>
             </td>
-            <td class="py-3.5 px-3 font-mono font-bold text-purple-400">${causal.mean >= 0 ? '+' : ''}${causal.mean.toFixed(1)}%</td>
+            <td class="py-3.5 px-3">${pred2Cell}</td>
             <td class="py-3.5 px-3">
               <span class="text-[11px] text-slate-300">${ipo.decision2.revenueQuality.label} Growth</span>
               <div class="text-[10px] text-slate-500">Lit Risk: ${ipo.decision2.litigationRisk.yesProb}%</div>
@@ -760,7 +714,6 @@
         ipo.status === "OPEN" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30"
       }`;
 
-      // Pros & Cons Card (Groww / RHP)
       const pros = ipo.pros?.length ? ipo.pros : [ipo.brief?.business || "See business summary for key strengths."];
       const cons = ipo.cons?.length ? ipo.cons : [ipo.brief?.governance || "See governance watch for key risk factors."];
       document.getElementById("growwProsList").innerHTML = pros.map(p =>
@@ -789,6 +742,27 @@
       const causal = computeCausalPrediction(ipo);
       document.getElementById("kpiCausalReturn").textContent = `${causal.mean >= 0 ? "+" : ""}${causal.mean.toFixed(1)}%`;
       document.getElementById("kpiCausalCI").textContent = `80% Range: [${causal.low.toFixed(1)}%, +${causal.high.toFixed(1)}%]`;
+
+      // Prediction #2 Display (Unlocks once 30 listed IPOs are logged)
+      const pred2Badge = document.getElementById("pred2Badge");
+      const pred2Body = document.getElementById("pred2Body");
+      if (ipo.learnedPredictionPct !== null && ipo.learnedPredictionPct !== undefined) {
+        pred2Badge.textContent = `${LISTED_COUNT} Listed Learned`;
+        pred2Body.innerHTML = `
+          <div class="text-2xl font-extrabold text-sky-400">${ipo.learnedPredictionPct >= 0 ? "+" : ""}${ipo.learnedPredictionPct.toFixed(1)}%</div>
+          <div class="text-[11px] text-slate-300 mt-1 leading-snug">${ipo.learnedRationale || "Calibrated from 30+ real NSE/BSE listing outcomes."}</div>
+        `;
+      } else {
+        const pct = Math.min(100, Math.round((LISTED_COUNT / LEARNING_THRESHOLD) * 100));
+        pred2Badge.textContent = `${LISTED_COUNT} / ${LEARNING_THRESHOLD} Listed`;
+        pred2Body.innerHTML = `
+          <div class="text-sm font-bold text-slate-200">Collecting Track Record...</div>
+          <div class="w-full bg-slate-800 rounded-full h-2 mt-2 overflow-hidden">
+            <div class="bg-sky-400 h-2 rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">Unlocks automatically after ${LEARNING_THRESHOLD} real listings.</div>
+        `;
+      }
 
       const d2 = ipo.decision2;
       const revBadge = document.getElementById("scoreRevLabel");
@@ -910,6 +884,8 @@
         const res = await fetch("./data/ipos.json?t=" + Date.now());
         if (res.ok) {
           const payload = await res.json();
+          if (typeof payload.listedCount === "number") LISTED_COUNT = payload.listedCount;
+          if (typeof payload.learningThreshold === "number") LEARNING_THRESHOLD = payload.learningThreshold;
           if (payload.ipos?.length) {
             IPO_DATA.splice(0, IPO_DATA.length, ...payload.ipos);
             if (payload.lastUpdatedUtc) {
