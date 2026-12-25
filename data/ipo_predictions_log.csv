@@ -1,7 +1,7 @@
 company_key,company_name,status,bidding_dates,issue_price_upper_rs,ai_gmp_predicted_pct,ai_causal_ml_predicted_pct,ai_decision2_band,ai_learned_predicted_pct,real_listing_date,real_listing_open_rs,real_listing_open_gain_pct,real_listing_close_rs,real_listing_close_gain_pct,causal_ml_error_pct,gmp_error_pct,learned_error_pct,first_seen_utc,last_updated_utc
 supreetchemicals,Supreet Chemicals Limited,OPEN,"December 22, 2026 – December 24, 2026",142.0,9.51,-6.95,Moderate 10-25%,,,,,,,,,,2026-12-23T06:39:03.252445+00:00,2026-12-23T09:25:44.012345+00:00
-oswalcables,Oswal Cables Limited,UPCOMING,"December 28, 2026 – December 30, 2026",106.0,0.0,-1.18,Flat 0-10%,,,,,,,,,,2026-12-23T06:39:03.252445+00:00,2026-12-23T09:25:44.012345+00:00
+oswalcables,Oswal Cables Ltd.,UPCOMING,"December 28, 2026 – December 30, 2026",106.0,0.0,0.72,Moderate 10-25%,,,,,,,,,,2026-12-23T06:39:03.252445+00:00,2026-12-25T09:43:34.727523+00:00
 shriramfoodindustry,Shriram Food Industry Limited,UPCOMING,"December 28, 2026 – December 30, 2026",57.0,0.0,-5.21,Flat 0-10%,,,,,,,,,,2026-12-23T06:39:03.252445+00:00,2026-12-23T09:25:44.012345+00:00
 krishnabuildspace,Krishna Buildspace Limited,OPEN,"December 22, 2026 – December 24, 2026",136.0,7.35,-0.58,Flat 0-10%,,,,,,,,,,2026-12-23T06:37:01.527885+00:00,2026-12-23T09:25:44.012345+00:00
 sagardefenceengineering,Sagar Defence Engineering Limited,OPEN,"December 22, 2026 – December 24, 2026",98.0,1.02,1.77,Flat 0-10%,,,,,,,,,,2026-12-23T06:37:01.527885+00:00,2026-12-23T09:25:44.012345+00:00
-translinetechnologies,Transline Technologies Limited,UPCOMING,"December 28, 2026 – December 30, 2026",265.0,2.64,8.82,Flat 0-10%,,,,,,,,,,2026-12-23T06:37:01.527885+00:00,2026-12-23T09:25:44.012345+00:00
+translinetechnologies,Transline Technologies Ltd.,UPCOMING,"December 28, 2026 – December 30, 2026",265.0,6.79,-15.03,Flat 0-10%,,,,,,,,,,2026-12-23T06:37:01.527885+00:00,2026-12-25T09:43:34.727523+00:00

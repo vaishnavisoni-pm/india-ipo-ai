@@ -1,266 +1,23 @@
 {
-  "lastUpdatedUtc": "2026-12-23T09:25:44.011529+00:00",
+  "lastUpdatedUtc": "2026-12-25T09:43:34.727167+00:00",
   "listedCount": 0,
   "learningThreshold": 30,
   "ipos": [
     {
-      "id": "supreet-chemicals-limited",
-      "name": "Supreet Chemicals Limited",
-      "status": "OPEN",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Specialty Chemicals",
-      "priceBand": "₹134 – ₹142",
-      "upperPrice": 142,
-      "lotSize": 105,
-      "issueSizeCr": 400.0,
-      "freshCr": 400.0,
-      "ofsCr": 0.0,
-      "gmpRs": 13.5,
-      "peRatio": 15.5,
-      "peerPe": 66.31,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          239.76,
-          362.55,
-          407.29
-        ],
-        "pat": [
-          25.59,
-          51.92,
-          58.22
-        ]
-      },
-      "pros": [
-        "Executes over 15 to 17 complex reaction chemistries creating high technical entry barriers.",
-        "Commercialised portfolio grew to 168 products serving 276 clients across India and 14 countries.",
-        "Healthy FY26 EBITDA margin of 22.61 percent with 100 percent fresh issue proceeds."
-      ],
-      "cons": [
-        "Top 10 customers accounted for 55.53 percent of FY26 revenue with no long-term contracts.",
-        "All manufacturing plants are concentrated in a single industrial belt in Vapi, Gujarat.",
-        "Outstanding regulatory and tax litigation proceedings aggregate approximately 90.76 million rupees."
-      ],
-      "brief": {
-        "business": "Specialty chemical intermediates manufacturer offering complex chemistry products.",
-        "governance": "Clean issue structure with no promoter OFS exit and marquee anchor investors.",
-        "sentiment": "Positive market sentiment with 1.73x subscription on day two and healthy grey market premium."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 94,
-            "Moderate": 5,
-            "Weak": 1
-          },
-          "note": "Consistent revenue and PAT growth observed over the last three fiscal years."
-        },
-        "governance": {
-          "score": 3.2,
-          "confidence": 69,
-          "note": "Promoter linked entities and regulatory scrutiny noted in the RHP."
-        },
-        "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 85,
-          "noProb": 15,
-          "note": "Outstanding tax and regulatory proceedings aggregate around 90.76 million rupees."
-        },
-        "listingBand": {
-          "topBand": "Moderate 10-25%",
-          "probs": {
-            "Negative": 6,
-            "Flat 0-10%": 41,
-            "Moderate 10-25%": 41,
-            "Strong 25%+": 12
-          }
-        }
-      },
-      "learnedPredictionPct": null,
-      "learnedRationale": ""
-    },
-    {
-      "id": "krishna-buildspace-limited",
-      "name": "Krishna Buildspace Limited",
-      "status": "OPEN",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Engineering, Procurement & Construction (EPC)",
-      "priceBand": "₹129 – ₹136 per share",
-      "upperPrice": 136,
-      "lotSize": 110,
-      "issueSizeCr": 134.64,
-      "freshCr": 122.4,
-      "ofsCr": 12.24,
-      "gmpRs": 10,
-      "peRatio": 21.39,
-      "peerPe": 12.6,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          172.76,
-          184.53,
-          256.9
-        ],
-        "pat": [
-          11.3,
-          15.1,
-          25.08
-        ]
-      },
-      "pros": [
-        "Strong Order Book & Track Record with healthy unexecuted order book of ₹703.83 Crore.",
-        "Integrated In-House EPC Model & Licenses reducing reliance on external contractors.",
-        "Robust Financial Growth & Margin Expansion with FY24–FY26 Revenue CAGR of ~21.9%."
-      ],
-      "cons": [
-        "Extreme Client Concentration with top 10 customers accounting for 99.33% of operating revenue in H1 FY27.",
-        "High Geographic Concentration with 78.18% of revenue coming from just two states.",
-        "Regulatory and contractor registration litigation including the 'AA' class contractor registration placed in abeyance."
-      ],
-      "brief": {
-        "business": "Engineering, Procurement & Construction (EPC) company offering civil, structural, MEP, and waste-management works.",
-        "governance": "Promoter-led entity with pending litigation concerning contractor registration abeyance.",
-        "sentiment": "Mixed to muted with 0.85x overall subscription and minimal grey market premium."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 92,
-            "Moderate": 6,
-            "Weak": 1
-          },
-          "note": "Strong revenue growth driven by successful project execution in the EPC segment."
-        },
-        "governance": {
-          "score": 2.4,
-          "confidence": 64,
-          "note": "State of Gujarat placed contractor registration in abeyance following a show-cause notice."
-        },
-        "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 96,
-          "noProb": 4,
-          "note": "Pending litigation regarding contractor registration abeyance order."
-        },
-        "listingBand": {
-          "topBand": "Flat 0-10%",
-          "probs": {
-            "Negative": 29,
-            "Flat 0-10%": 61,
-            "Moderate 10-25%": 7,
-            "Strong 25%+": 2
-          }
-        }
-      },
-      "learnedPredictionPct": null,
-      "learnedRationale": ""
-    },
-    {
-      "id": "sagar-defence-engineering-limited",
-      "name": "Sagar Defence Engineering Limited",
-      "status": "OPEN",
-      "dates": "December 22, 2026 – December 24, 2026",
-      "sector": "Defence & Deep-Tech",
-      "priceBand": "93-98",
-      "upperPrice": 98,
-      "lotSize": 153,
-      "issueSizeCr": 3409.5,
-      "freshCr": 1200.0,
-      "ofsCr": 2209.5,
-      "gmpRs": 1,
-      "peRatio": 35,
-      "peerPe": 30,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          0,
-          0,
-          0
-        ],
-        "pat": [
-          0,
-          0,
-          0
-        ]
-      },
-      "pros": [
-        "Operates in high-growth defence and deep-tech sector",
-        "Capabilities across maritime, underwater, aerial and land domains",
-        "Strong fresh issue component for capital deployment"
-      ],
-      "cons": [
-        "Latest GMP indicates very muted listing expectations",
-        "Heavy reliance on government and defence sector orders",
-        "High competition in the specialized autonomous systems market"
-      ],
-      "brief": {
-        "business": "Sagar Defence Engineering Limited operates in the defence and deep-tech sector focusing on unmanned and autonomous systems across maritime surface, underwater, aerial, and land domains.",
-        "governance": "Details regarding governance are not explicitly mentioned in the brief.",
-        "sentiment": "Current market sentiment appears muted with a low GMP of around one rupee per share."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Strong",
-          "probs": {
-            "Strong": 47,
-            "Moderate": 30,
-            "Weak": 22
-          },
-          "note": "Financial figures for revenue were not provided in the brief."
-        },
-        "governance": {
-          "score": 3.1,
-          "confidence": 64,
-          "note": "Governance details unavailable."
-        },
-        "litigationRisk": {
-          "label": "Moderate (Yes)",
-          "yesProb": 38,
-          "noProb": 62,
-          "note": "No major litigation mentioned."
-        },
-        "listingBand": {
-          "topBand": "Flat 0-10%",
-          "probs": {
-            "Negative": 18,
-            "Flat 0-10%": 58,
-            "Moderate 10-25%": 18,
-            "Strong 25%+": 7
-          }
-        }
-      },
-      "learnedPredictionPct": null,
-      "learnedRationale": ""
-    },
-    {
-      "id": "transline-technologies-limited",
-      "name": "Transline Technologies Limited",
+      "id": "transline-technologies-ltd",
+      "name": "Transline Technologies Ltd.",
       "status": "UPCOMING",
       "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Information Technology",
-      "priceBand": "₹252 – ₹265",
+      "sector": "Information Technology — IT Services & System Integration",
+      "priceBand": "₹252 to ₹265",
       "upperPrice": 265,
       "lotSize": 56,
       "issueSizeCr": 429.07,
       "freshCr": 0,
       "ofsCr": 429.07,
-      "gmpRs": 7,
+      "gmpRs": 18,
       "peRatio": 33.8,
-      "peerPe": 16.41,
+      "peerPe": 235.92,
       "financials": {
         "years": [
           "FY24",
@@ -279,48 +36,48 @@
         ]
       },
       "pros": [
-        "Strong topline and margin expansion with revenue growing at ~47% CAGR between FY24 and FY26.",
-        "Proprietary AI software moat and pan-India footprint with over two decades of operating experience.",
-        "Strategic shift and vendor ties pivoting toward higher-margin private enterprise accounts."
+        "Established Market Position & Long Track Record with over two decades of operating experience",
+        "Proprietary AI & Software Suite with in-house R&D capabilities",
+        "Strong Growth & Return Ratios backed by marquee clients and a 32.87% RoNW"
       ],
       "cons": [
-        "Severe client concentration with the top 10 customers accounting for 71.19% of FY26 revenue.",
-        "Persistent negative operating cash flows and high working capital strain across fiscal years.",
-        "Contracting order book and seasonality dependence exposing the firm to tender delays and losses."
+        "Negative Operating & Free Cash Flows across all three recent fiscal years",
+        "High Client Concentration with Top 10 clients accounting for 71.19% of FY26 revenue",
+        "Shrinking Order Book declining to ₹140.02 crore as of September 30, 2026"
       ],
       "brief": {
-        "business": "Transline Technologies Limited provides IT services and system integration, specializing in video surveillance, biometric authentication, and AI-based software solutions.",
-        "governance": "Promoters are selling 100% of the issue via OFS, leaving the company with no fresh capital proceeds from the IPO.",
-        "sentiment": "Neutral to cautious with minimal grey market premium and 0x subscription status ahead of opening."
+        "business": "Information Technology services and system integration company specializing in video surveillance, biometric authentication, and AI-based software solutions.",
+        "governance": "Promoters are diluting their stake from 70.81% to 52.81% through a 100% Offer for Sale.",
+        "sentiment": "Neutral to cautious due to negative operating cash flows despite rising revenue."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 90,
-            "Moderate": 8,
+            "Strong": 89,
+            "Moderate": 9,
             "Weak": 2
           },
-          "note": "Strong historic growth but recent Q1 FY27 showed a net loss."
+          "note": "Revenue grew at a 47.05% CAGR from FY24 to FY26."
         },
         "governance": {
-          "score": 2.4,
-          "confidence": 67,
-          "note": "100% OFS means promoters cash out while company receives zero fresh capital."
+          "score": 2.7,
+          "confidence": 69,
+          "note": "100% OFS means the company receives no primary capital from the IPO."
         },
         "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 55,
-          "noProb": 45,
-          "note": "No material litigations highlighted affecting regular operations beyond standard business risks."
+          "label": "Moderate (Yes)",
+          "yesProb": 35,
+          "noProb": 65,
+          "note": "No significant material litigation mentioned affecting operations."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 28,
-            "Flat 0-10%": 52,
-            "Moderate 10-25%": 16,
-            "Strong 25%+": 5
+            "Negative": 22,
+            "Flat 0-10%": 54,
+            "Moderate 10-25%": 18,
+            "Strong 25%+": 6
           }
         }
       },
@@ -328,100 +85,19 @@
       "learnedRationale": ""
     },
     {
-      "id": "shriram-food-industry-limited",
-      "name": "Shriram Food Industry Limited",
+      "id": "oswal-cables-ltd",
+      "name": "Oswal Cables Ltd.",
       "status": "UPCOMING",
       "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Agro / Other Food Products",
-      "priceBand": "₹52 – ₹57 per equity share",
-      "upperPrice": 57,
-      "lotSize": 260,
-      "issueSizeCr": 150.43,
-      "freshCr": 120.79,
-      "ofsCr": 29.64,
-      "gmpRs": 0,
-      "peRatio": 14.81,
-      "peerPe": 10.88,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          666.05,
-          1359.45,
-          1346.15
-        ],
-        "pat": [
-          14.48,
-          42.76,
-          32.35
-        ]
-      },
-      "pros": [
-        "Integrated Trading & Manufacturing Model combining bulk export trading with in-house milling facilities.",
-        "Global Presence & Group Backing as part of the Greta Group, exporting to over 37 countries.",
-        "Strategic Facility Locations with adequate storage capacity and expansion potential near key agricultural belts and ports."
-      ],
-      "cons": [
-        "Regulatory & Export Suspension Risk including suspension by the General Administration of Customs of China.",
-        "Top-line sensitivity to Indian government export restrictions and regulatory curbs.",
-        "High reliance on B2B bulk export trading which may face margin pressures and competitive bidding."
-      ],
-      "brief": {
-        "business": "Shriram Food Industry Limited operates in agro and food products, focusing on B2B non-basmati rice processing, trading, and export.",
-        "governance": "Part of the diversified Greta Group with established operational history and promoter selling shareholders.",
-        "sentiment": "Sentiment is cautious with upcoming bidding dates and a moderate price band."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Moderate",
-          "probs": {
-            "Strong": 11,
-            "Moderate": 62,
-            "Weak": 27
-          },
-          "note": "Revenue fluctuated due to government export restrictions on rice in FY24 before recovering in FY25."
-        },
-        "governance": {
-          "score": 2.8,
-          "confidence": 70,
-          "note": "Promoter entities Greta Industries Pte Ltd and Orient Dealtrade Pvt Ltd are participating in the offer for sale."
-        },
-        "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 74,
-          "noProb": 26,
-          "note": "No major adverse litigation reported besides general regulatory and export compliance risks."
-        },
-        "listingBand": {
-          "topBand": "Flat 0-10%",
-          "probs": {
-            "Negative": 25,
-            "Flat 0-10%": 41,
-            "Moderate 10-25%": 25,
-            "Strong 25%+": 9
-          }
-        }
-      },
-      "learnedPredictionPct": null,
-      "learnedRationale": ""
-    },
-    {
-      "id": "oswal-cables-limited",
-      "name": "Oswal Cables Limited",
-      "status": "UPCOMING",
-      "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Power & Energy / Electricals",
-      "priceBand": "₹100 to ₹106",
+      "sector": "Cables & Electricals",
+      "priceBand": "₹100 to ₹106 per share",
       "upperPrice": 106,
       "lotSize": 141,
-      "issueSizeCr": 435.0,
-      "freshCr": 300.0,
-      "ofsCr": 135.0,
-      "gmpRs": 0.0,
-      "peRatio": 69.25,
+      "issueSizeCr": 435,
+      "freshCr": 300,
+      "ofsCr": 135,
+      "gmpRs": 0,
+      "peRatio": 69.28,
       "peerPe": 36.15,
       "financials": {
         "years": [
@@ -430,59 +106,59 @@
           "FY26"
         ],
         "revenue": [
-          487.8,
-          630.4,
-          614.8
+          487.75,
+          630.42,
+          614.77
         ],
         "pat": [
-          26.7,
-          29.8,
-          28.9
+          26.74,
+          29.77,
+          28.93
         ]
       },
       "pros": [
-        "Comprehensive High-Voltage Portfolio & Certifications up to 765 kV",
-        "Strong Export Presence across 24+ countries with pre-IPO institutional backing",
-        "High Return on Equity (ROE) with a 3-year weighted average of 25.31%"
+        "Holds high entry barriers and RDSO approvals for railway and power cables.",
+        "Offers a diversified portfolio supplying 20 Indian states and 24 countries.",
+        "Operates captive wind and solar plants covering over 200% of energy consumption."
       ],
       "cons": [
-        "High client and geographical concentration without long-term contracts",
-        "Negative operating cash flow and rising debt levels",
-        "Regulatory inquiries and high valuation compared to peers"
+        "High customer and supplier concentration without long-term contracts.",
+        "Over 80% revenue concentration in the energy transmission sector and Jaipur unit.",
+        "Negative operating cash flows in FY26 and a steep valuation premium over peers."
       ],
       "brief": {
-        "business": "Integrated manufacturer of high-voltage conductors up to 765 kV, low/medium-voltage cables, and turnkey EPC solutions.",
-        "governance": "Standard governance with pre-IPO institutional backing from ValueQuest and Malabar Investments.",
-        "sentiment": "Neutral to cautious due to flat GMP and high valuation despite strong H1 FY27 financial performance."
+        "business": "Oswal Cables manufactures a wide range of cables and electrical equipment for power transmission and distribution.",
+        "governance": "Promoter group is participating via OFS, and pre-IPO capital was raised from institutional investors.",
+        "sentiment": "Broker sentiment is mixed-to-cautiously positive ahead of the IPO opening."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Moderate",
           "probs": {
-            "Strong": 9,
-            "Moderate": 74,
-            "Weak": 17
+            "Strong": 12,
+            "Moderate": 72,
+            "Weak": 16
           },
-          "note": "Reported strong revenue growth with a recent surge in H1 FY27."
+          "note": "Steady top-line growth with fluctuations in PAT across recent fiscal years."
         },
         "governance": {
-          "score": 3.1,
-          "confidence": 77,
-          "note": "Operates under standard regulatory frameworks with ongoing disclosures in the RHP."
+          "score": 3.4,
+          "confidence": 70,
+          "note": "No major governance red flags highlighted in the brief."
         },
         "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 93,
-          "noProb": 7,
-          "note": "Flags a DRI RoDTEP inquiry with ₹5.09 Cr deposited under protest."
+          "label": "Moderate (Yes)",
+          "yesProb": 38,
+          "noProb": 62,
+          "note": "No significant litigation noted in the briefing."
         },
         "listingBand": {
-          "topBand": "Flat 0-10%",
+          "topBand": "Moderate 10-25%",
           "probs": {
-            "Negative": 26,
-            "Flat 0-10%": 46,
-            "Moderate 10-25%": 20,
-            "Strong 25%+": 8
+            "Negative": 11,
+            "Flat 0-10%": 29,
+            "Moderate 10-25%": 36,
+            "Strong 25%+": 24
           }
         }
       },
