@@ -1,23 +1,23 @@
 {
-  "lastUpdatedUtc": "2026-12-29T10:17:34.344730+00:00",
+  "lastUpdatedUtc": "2026-12-29T12:07:56.161934+00:00",
   "listedCount": 0,
   "learningThreshold": 30,
   "ipos": [
     {
       "id": "transline-technologies-ltd",
-      "name": "Transline Technologies Ltd",
+      "name": "Transline Technologies Ltd.",
       "status": "OPEN",
-      "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "IT Services",
-      "priceBand": "₹252 – ₹265 per share",
+      "dates": "2026-12-28 to 2026-12-30",
+      "sector": "Information Technology / IT Services & System Integration",
+      "priceBand": "₹252 to ₹265",
       "upperPrice": 265,
       "lotSize": 56,
       "issueSizeCr": 429.07,
       "freshCr": 0,
       "ofsCr": 429.07,
-      "gmpRs": 12,
+      "gmpRs": 18,
       "peRatio": 33.8,
-      "peerPe": 34.3,
+      "peerPe": 235.92,
       "financials": {
         "years": [
           "FY24",
@@ -30,54 +30,54 @@
           488.46
         ],
         "pat": [
-          35.5,
+          35.47,
           48.33,
           70.28
         ]
       },
       "pros": [
-        "Strong Historical Growth & Margins: Revenue grew at a 47.05% CAGR (FY24–FY26) and PAT at ~40.77% CAGR, with superior FY26 EBITDA margins (22.4%) and RoNW (32.9%) compared to listed peers.",
-        "Proprietary AI & Software Suite: Over two decades of operational experience backed by in-house software platforms (StorePulse, CamStore, CheckCam, IDOne, CamPulse) used in video analytics, compression, and biometric management.",
-        "Shift Toward Private Enterprises: Successfully diversifying away from slower-paying government contracts; private sector share of revenue increased from 36% in FY24 to 73% in FY26."
+        "Strong domain experience with over two decades of operational track record in video surveillance and biometrics.",
+        "Proprietary AI and software stack deployed across government and private enterprises supporting superior margins.",
+        "High revenue growth at a 47.05% CAGR from FY24 to FY26 scaled entirely by promoters without external VC backing."
       ],
       "cons": [
-        "Negative Operating Cash Flows & Working Capital Strain: Operating cash flow was negative for three consecutive years (FY24: -₹37.7 Cr, FY25: -₹80.22 Cr, FY26: -₹7.56 Cr), alongside a stretched working capital cycle of 175 days.",
-        "High Customer & Order Book Concentration: Top 10 customers accounted for 71.19% of FY26 revenue, and the order book shrank to ₹140.02 Cr as of Sept 2026.",
-        "100% OFS & Q1 FY27 Net Loss: Existing promoters/shareholders are cashing out ₹429.07 Cr with zero capital coming into the business for growth, alongside a net loss in Q1 FY27."
+        "High customer concentration with top 10 customers accounting for 71.2% of FY26 revenue and lack of long-term commitments.",
+        "Negative operating cash flows across fiscal years with a stretching working capital cash cycle of 175 days in FY26.",
+        "Declining order book and seasonal losses alongside rising total borrowings to fund working capital."
       ],
       "brief": {
-        "business": "IT Services – AI-driven Video Surveillance, Biometric Authentication & Enterprise Technology Solutions",
-        "governance": "Promoters and selling shareholders are offloading 100% of their stake via OFS.",
-        "sentiment": "Subdued to moderate market sentiment with modest GMP and restricted live display."
+        "business": "",
+        "governance": "",
+        "sentiment": ""
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 86,
-            "Moderate": 11,
+            "Strong": 88,
+            "Moderate": 9,
             "Weak": 3
           },
-          "note": "Steady revenue and PAT growth observed from FY24 to FY26, though Q1 FY27 faced a net loss."
+          "note": ""
         },
         "governance": {
-          "score": 2.4,
-          "confidence": 69,
-          "note": "All net proceeds go directly to selling shareholders with no fresh capital for the company."
+          "score": 2.5,
+          "confidence": 68,
+          "note": ""
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 39,
-          "noProb": 61,
-          "note": "No major litigation disclosed that impacts operations materially."
+          "yesProb": 40,
+          "noProb": 60,
+          "note": ""
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 18,
-            "Flat 0-10%": 58,
-            "Moderate 10-25%": 18,
-            "Strong 25%+": 6
+            "Negative": 17,
+            "Flat 0-10%": 51,
+            "Moderate 10-25%": 24,
+            "Strong 25%+": 9
           }
         }
       },
@@ -86,19 +86,19 @@
     },
     {
       "id": "shriram-food-industry-ltd",
-      "name": "Shriram Food Industry Ltd",
+      "name": "Shriram Food Industry Ltd.",
       "status": "OPEN",
-      "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Consumer Food / Agri-Commodities",
-      "priceBand": "₹52 to ₹57",
+      "dates": "2026-12-28 to 2026-12-30",
+      "sector": "Agri-Commodity / Food Processing",
+      "priceBand": "52-57",
       "upperPrice": 57,
       "lotSize": 260,
       "issueSizeCr": 150.43,
       "freshCr": 120.79,
       "ofsCr": 29.64,
       "gmpRs": 0,
-      "peRatio": 18.54,
-      "peerPe": 11.54,
+      "peRatio": 35,
+      "peerPe": 30,
       "financials": {
         "years": [
           "FY24",
@@ -117,129 +117,48 @@
         ]
       },
       "pros": [
-        "Strategically Located Facilities & Storage near paddy belts and ports",
-        "Hybrid Sourcing & Export Footprint across over 37 countries with Three Star Export House status",
-        "Strong Return Ratios including FY26 RoNW of 20.02%"
+        "Strategic Plant Locations & Storage: Operates two facilities in Nagpur and Kachchh with combined capacity of 3,43,200 MT/annum.",
+        "Hybrid Sourcing & Export Footprint: Recognised as a 3-Star Export House exporting to 37 countries.",
+        "Strong Volume Growth & RoNW: Export volumes grew from 1.85 lakh tonnes (FY24) to 3.14 lakh tonnes (FY26), with RoNW of 20.02%."
       ],
       "cons": [
-        "China Export Suspension & Regulatory Shocks impacting significant revenue",
-        "Severe Client & Product Concentration with top 10 customers contributing 76.87% of revenue in Q1 FY27",
-        "Potential volatility from export bans, duties, and cyclical agricultural commodity markets"
+        "Regulatory & Export Suspension Risk: China customs suspended the company's rice export registration in March 2026.",
+        "High Client & Product Concentration: Top 10 customers contributed 76.87% of revenue in Q1 FY27.",
+        "Trading-Led Model & Thin Margins: Around 82.80% of FY26 revenue came from trading third-party rice without long-term contracts."
       ],
       "brief": {
-        "business": "B2B Non-Basmati Rice Processing & Exports",
-        "governance": "Promoters hold significant stakes with active regulatory compliances.",
-        "sentiment": "Neutral to cautious due to zero GMP and recent export restrictions."
-      },
-      "decision2": {
-        "revenueQuality": {
-          "label": "Weak",
-          "probs": {
-            "Strong": 5,
-            "Moderate": 43,
-            "Weak": 52
-          },
-          "note": "Revenue grew sharply from FY24 to FY25, stayed flat in FY26, and PAT declined in FY26."
-        },
-        "governance": {
-          "score": 2.5,
-          "confidence": 66,
-          "note": "Promoters include Orient Dealtrade Pvt Ltd and Greta Industries Pte Ltd."
-        },
-        "litigationRisk": {
-          "label": "Elevated (Yes)",
-          "yesProb": 63,
-          "noProb": 37,
-          "note": "No major litigation mentioned affecting ongoing operations significantly."
-        },
-        "listingBand": {
-          "topBand": "Flat 0-10%",
-          "probs": {
-            "Negative": 28,
-            "Flat 0-10%": 57,
-            "Moderate 10-25%": 11,
-            "Strong 25%+": 4
-          }
-        }
-      },
-      "learnedPredictionPct": null,
-      "learnedRationale": ""
-    },
-    {
-      "id": "oswal-cables-ltd",
-      "name": "Oswal Cables Ltd",
-      "status": "OPEN",
-      "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Electrical Equipment / Power Transmission",
-      "priceBand": "₹100 – ₹106",
-      "upperPrice": 106,
-      "lotSize": 141,
-      "issueSizeCr": 435,
-      "freshCr": 300,
-      "ofsCr": 135,
-      "gmpRs": 2,
-      "peRatio": 69.28,
-      "peerPe": 48.93,
-      "financials": {
-        "years": [
-          "FY24",
-          "FY25",
-          "FY26"
-        ],
-        "revenue": [
-          487.75,
-          630.42,
-          614.77
-        ],
-        "pat": [
-          26.74,
-          29.77,
-          28.93
-        ]
-      },
-      "pros": [
-        "Well-established manufacturer of high-voltage conductors up to 765 kV and power cables.",
-        "Strong participation from marquee institutional investors in the anchor book.",
-        "Healthy revenue scale backed by a diversified product portfolio and EPC capabilities."
-      ],
-      "cons": [
-        "High P/E valuation of over 69x compared to several industry peers.",
-        "Historical profitability includes non-operating income from property sales.",
-        "Low current grey market premium and subdued overall subscription demand."
-      ],
-      "brief": {
-        "business": "Oswal Cables Ltd manufactures high-voltage conductors, power cables, and turnkey EPC solutions for the power transmission and distribution sector.",
-        "governance": "Promoted by the Talera group with no major reported governance issues, though the OFS involves dilution by existing promoters.",
-        "sentiment": "Subdued market sentiment with thin grey market premium and moderate subscription levels across categories."
+        "business": "B2B Non-Basmati Rice Processing & Export company operating plants in Nagpur and Kachchh.",
+        "governance": "",
+        "sentiment": ""
       },
       "decision2": {
         "revenueQuality": {
           "label": "Moderate",
           "probs": {
-            "Strong": 7,
-            "Moderate": 74,
+            "Strong": 11,
+            "Moderate": 70,
             "Weak": 19
           },
-          "note": "Steady revenue performance hovering around 600 crore rupees with stable margins."
+          "note": ""
         },
         "governance": {
-          "score": 3.4,
-          "confidence": 67,
-          "note": "Promoter group selling shares via OFS while majority fresh issue proceeds go towards business expansion."
+          "score": 2.8,
+          "confidence": 74,
+          "note": ""
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 48,
-          "noProb": 52,
-          "note": "No major litigation disclosed that significantly impacts ongoing business operations."
+          "yesProb": 45,
+          "noProb": 55,
+          "note": ""
         },
         "listingBand": {
-          "topBand": "Flat 0-10%",
+          "topBand": "Moderate 10-25%",
           "probs": {
-            "Negative": 21,
-            "Flat 0-10%": 59,
-            "Moderate 10-25%": 15,
-            "Strong 25%+": 5
+            "Negative": 15,
+            "Flat 0-10%": 32,
+            "Moderate 10-25%": 35,
+            "Strong 25%+": 18
           }
         }
       },
