@@ -1,23 +1,23 @@
 {
-  "lastUpdatedUtc": "2026-12-27T09:40:58.450995+00:00",
+  "lastUpdatedUtc": "2026-12-29T10:17:34.344730+00:00",
   "listedCount": 0,
   "learningThreshold": 30,
   "ipos": [
     {
-      "id": "transline-technologies-limited",
-      "name": "Transline Technologies Limited",
-      "status": "UPCOMING",
+      "id": "transline-technologies-ltd",
+      "name": "Transline Technologies Ltd",
+      "status": "OPEN",
       "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Information Technology",
-      "priceBand": "₹252 – ₹265",
+      "sector": "IT Services",
+      "priceBand": "₹252 – ₹265 per share",
       "upperPrice": 265,
       "lotSize": 56,
       "issueSizeCr": 429.07,
       "freshCr": 0,
       "ofsCr": 429.07,
-      "gmpRs": 18,
+      "gmpRs": 12,
       "peRatio": 33.8,
-      "peerPe": 196.52,
+      "peerPe": 34.3,
       "financials": {
         "years": [
           "FY24",
@@ -30,54 +30,54 @@
           488.46
         ],
         "pat": [
-          35.47,
+          35.5,
           48.33,
           70.28
         ]
       },
       "pros": [
-        "Over two decades of domain experience in India's video surveillance and biometrics sector.",
-        "Proprietary AI and software suite including StorePulse, CamStore, and IDOne.",
-        "Robust revenue and margin trajectory with a 47.05% 2-year CAGR between FY24 and FY26."
+        "Strong Historical Growth & Margins: Revenue grew at a 47.05% CAGR (FY24–FY26) and PAT at ~40.77% CAGR, with superior FY26 EBITDA margins (22.4%) and RoNW (32.9%) compared to listed peers.",
+        "Proprietary AI & Software Suite: Over two decades of operational experience backed by in-house software platforms (StorePulse, CamStore, CheckCam, IDOne, CamPulse) used in video analytics, compression, and biometric management.",
+        "Shift Toward Private Enterprises: Successfully diversifying away from slower-paying government contracts; private sector share of revenue increased from 36% in FY24 to 73% in FY26."
       ],
       "cons": [
-        "Severe client and government concentration risks.",
-        "Negative operating cash flows and stretched working capital.",
-        "100% Offer for Sale meaning the company receives no proceeds from the issue."
+        "Negative Operating Cash Flows & Working Capital Strain: Operating cash flow was negative for three consecutive years (FY24: -₹37.7 Cr, FY25: -₹80.22 Cr, FY26: -₹7.56 Cr), alongside a stretched working capital cycle of 175 days.",
+        "High Customer & Order Book Concentration: Top 10 customers accounted for 71.19% of FY26 revenue, and the order book shrank to ₹140.02 Cr as of Sept 2026.",
+        "100% OFS & Q1 FY27 Net Loss: Existing promoters/shareholders are cashing out ₹429.07 Cr with zero capital coming into the business for growth, alongside a net loss in Q1 FY27."
       ],
       "brief": {
-        "business": "Transline Technologies operates in IT Services and System Integration, focusing on video surveillance, biometric authentication, and AI-based software solutions.",
-        "governance": "The issue is a 100% Offer for Sale by selling shareholders including Amita Gupta, RKG Enterprises, Arun Gupta HUF, and Rahul Jain.",
-        "sentiment": "Neutral to cautious due to a 100% OFS structure, muted live GMP, and concentration risks."
+        "business": "IT Services – AI-driven Video Surveillance, Biometric Authentication & Enterprise Technology Solutions",
+        "governance": "Promoters and selling shareholders are offloading 100% of their stake via OFS.",
+        "sentiment": "Subdued to moderate market sentiment with modest GMP and restricted live display."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Strong",
           "probs": {
-            "Strong": 91,
-            "Moderate": 7,
+            "Strong": 86,
+            "Moderate": 11,
             "Weak": 3
           },
-          "note": "Consistent revenue growth over the last three fiscal years."
+          "note": "Steady revenue and PAT growth observed from FY24 to FY26, though Q1 FY27 faced a net loss."
         },
         "governance": {
-          "score": 2.5,
-          "confidence": 67,
-          "note": "All proceeds go to selling shareholders."
+          "score": 2.4,
+          "confidence": 69,
+          "note": "All net proceeds go directly to selling shareholders with no fresh capital for the company."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 48,
-          "noProb": 52,
-          "note": "No major litigation mentioned."
+          "yesProb": 39,
+          "noProb": 61,
+          "note": "No major litigation disclosed that impacts operations materially."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 19,
-            "Flat 0-10%": 60,
-            "Moderate 10-25%": 16,
-            "Strong 25%+": 5
+            "Negative": 18,
+            "Flat 0-10%": 58,
+            "Moderate 10-25%": 18,
+            "Strong 25%+": 6
           }
         }
       },
@@ -85,11 +85,11 @@
       "learnedRationale": ""
     },
     {
-      "id": "shriram-food-industry-limited",
-      "name": "Shriram Food Industry Limited",
-      "status": "UPCOMING",
+      "id": "shriram-food-industry-ltd",
+      "name": "Shriram Food Industry Ltd",
+      "status": "OPEN",
       "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Food Processing / Agro-Commodities",
+      "sector": "Consumer Food / Agri-Commodities",
       "priceBand": "₹52 to ₹57",
       "upperPrice": 57,
       "lotSize": 260,
@@ -97,8 +97,8 @@
       "freshCr": 120.79,
       "ofsCr": 29.64,
       "gmpRs": 0,
-      "peRatio": 14.81,
-      "peerPe": 10.91,
+      "peRatio": 18.54,
+      "peerPe": 11.54,
       "financials": {
         "years": [
           "FY24",
@@ -117,48 +117,48 @@
         ]
       },
       "pros": [
-        "Strategic port-adjacent and paddy-belt manufacturing locations reducing logistics costs.",
-        "Recognized 3-Star Export House supplying across multiple countries.",
-        "Healthy return on net worth (RoNW) outperforming listed peers."
+        "Strategically Located Facilities & Storage near paddy belts and ports",
+        "Hybrid Sourcing & Export Footprint across over 37 countries with Three Star Export House status",
+        "Strong Return Ratios including FY26 RoNW of 20.02%"
       ],
       "cons": [
-        "High reliance on trading revenue through third-party brokers.",
-        "Vulnerable to regulatory changes like export bans on rice.",
-        "Thin operating margins typical of the agro-commodities sector."
+        "China Export Suspension & Regulatory Shocks impacting significant revenue",
+        "Severe Client & Product Concentration with top 10 customers contributing 76.87% of revenue in Q1 FY27",
+        "Potential volatility from export bans, duties, and cyclical agricultural commodity markets"
       ],
       "brief": {
-        "business": "B2B processing, trading, and export of non-basmati rice.",
-        "governance": "Promoters hold significant stake with no major red flags.",
-        "sentiment": "Neutral sentiment with no active GMP currently quoted."
+        "business": "B2B Non-Basmati Rice Processing & Exports",
+        "governance": "Promoters hold significant stakes with active regulatory compliances.",
+        "sentiment": "Neutral to cautious due to zero GMP and recent export restrictions."
       },
       "decision2": {
         "revenueQuality": {
-          "label": "Moderate",
+          "label": "Weak",
           "probs": {
-            "Strong": 18,
-            "Moderate": 69,
-            "Weak": 12
+            "Strong": 5,
+            "Moderate": 43,
+            "Weak": 52
           },
-          "note": "Revenue doubled in FY25 due to export ban removal before moderating in FY26."
+          "note": "Revenue grew sharply from FY24 to FY25, stayed flat in FY26, and PAT declined in FY26."
         },
         "governance": {
-          "score": 3.2,
-          "confidence": 73,
-          "note": "No significant governance issues highlighted."
+          "score": 2.5,
+          "confidence": 66,
+          "note": "Promoters include Orient Dealtrade Pvt Ltd and Greta Industries Pte Ltd."
         },
         "litigationRisk": {
-          "label": "Moderate (Yes)",
-          "yesProb": 36,
-          "noProb": 64,
-          "note": "No material litigation disclosed."
+          "label": "Elevated (Yes)",
+          "yesProb": 63,
+          "noProb": 37,
+          "note": "No major litigation mentioned affecting ongoing operations significantly."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
             "Negative": 28,
-            "Flat 0-10%": 38,
-            "Moderate 10-25%": 24,
-            "Strong 25%+": 9
+            "Flat 0-10%": 57,
+            "Moderate 10-25%": 11,
+            "Strong 25%+": 4
           }
         }
       },
@@ -167,19 +167,19 @@
     },
     {
       "id": "oswal-cables-ltd",
-      "name": "Oswal Cables Ltd.",
-      "status": "UPCOMING",
+      "name": "Oswal Cables Ltd",
+      "status": "OPEN",
       "dates": "December 28, 2026 – December 30, 2026",
-      "sector": "Cables – Power / Electricals",
-      "priceBand": "₹100 to ₹106 per share",
+      "sector": "Electrical Equipment / Power Transmission",
+      "priceBand": "₹100 – ₹106",
       "upperPrice": 106,
       "lotSize": 141,
-      "issueSizeCr": 435.0,
-      "freshCr": 300.0,
-      "ofsCr": 135.0,
-      "gmpRs": 0,
+      "issueSizeCr": 435,
+      "freshCr": 300,
+      "ofsCr": 135,
+      "gmpRs": 2,
       "peRatio": 69.28,
-      "peerPe": 56.9,
+      "peerPe": 48.93,
       "financials": {
         "years": [
           "FY24",
@@ -198,48 +198,48 @@
         ]
       },
       "pros": [
-        "High Entry Barriers & Approvals: Backed by RDSO approvals and multi-month utility pre-qualification processes.",
-        "Diversified Portfolio & Global Footprint: Products exported to 24 countries with strong repeat customer base.",
-        "Captive Renewable Energy & High ROE: Operates captive wind/solar plants and recorded highest ROE among peers."
+        "Well-established manufacturer of high-voltage conductors up to 765 kV and power cables.",
+        "Strong participation from marquee institutional investors in the anchor book.",
+        "Healthy revenue scale backed by a diversified product portfolio and EPC capabilities."
       ],
       "cons": [
-        "High Client Concentration: Top 10 customers account for over 57% of operating revenue.",
-        "Raw Material Price Volatility: Fluctuations in copper and aluminium prices can impact operating margins.",
-        "Regulatory and Compliance Risks: Subject to stringent approvals and environmental standards."
+        "High P/E valuation of over 69x compared to several industry peers.",
+        "Historical profitability includes non-operating income from property sales.",
+        "Low current grey market premium and subdued overall subscription demand."
       ],
       "brief": {
-        "business": "Oswal Cables Ltd. manufactures power and electrical cables with a diverse portfolio exported globally and supplied across India.",
-        "governance": "Governance appears standard with well-established regulatory disclosures and institutional anchor backing.",
-        "sentiment": "Sentiment is cautiously optimistic with strong institutional interest despite unofficial grey market trends."
+        "business": "Oswal Cables Ltd manufactures high-voltage conductors, power cables, and turnkey EPC solutions for the power transmission and distribution sector.",
+        "governance": "Promoted by the Talera group with no major reported governance issues, though the OFS involves dilution by existing promoters.",
+        "sentiment": "Subdued market sentiment with thin grey market premium and moderate subscription levels across categories."
       },
       "decision2": {
         "revenueQuality": {
           "label": "Moderate",
           "probs": {
-            "Strong": 8,
-            "Moderate": 85,
-            "Weak": 8
+            "Strong": 7,
+            "Moderate": 74,
+            "Weak": 19
           },
-          "note": "Revenue dipped slightly in FY26 compared to FY25 but showed strong fundamentals."
+          "note": "Steady revenue performance hovering around 600 crore rupees with stable margins."
         },
         "governance": {
           "score": 3.4,
-          "confidence": 68,
-          "note": "Compliant with standard listing norms and regulatory disclosures."
+          "confidence": 67,
+          "note": "Promoter group selling shares via OFS while majority fresh issue proceeds go towards business expansion."
         },
         "litigationRisk": {
           "label": "Moderate (Yes)",
-          "yesProb": 47,
-          "noProb": 53,
-          "note": "No material litigation affecting business operations reported in RHP."
+          "yesProb": 48,
+          "noProb": 52,
+          "note": "No major litigation disclosed that significantly impacts ongoing business operations."
         },
         "listingBand": {
           "topBand": "Flat 0-10%",
           "probs": {
-            "Negative": 15,
-            "Flat 0-10%": 40,
-            "Moderate 10-25%": 32,
-            "Strong 25%+": 13
+            "Negative": 21,
+            "Flat 0-10%": 59,
+            "Moderate 10-25%": 15,
+            "Strong 25%+": 5
           }
         }
       },
